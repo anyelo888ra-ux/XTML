@@ -1,0 +1,26 @@
+<app name="XTMLAbout">
+  <head>
+    <title>About XTML</title>
+    <theme mode="dark" color="#07111f" accent="#38d9a9" />
+    <style>
+      body{background:#07111f;color:#edf7ff;font-family:Inter,system-ui,sans-serif}
+      .wrap{max-width:850px;margin:0 auto;padding:4rem 1.5rem}
+      nav{display:flex;gap:1.2rem;flex-wrap:wrap;border-bottom:1px solid #234158;padding:1rem 0}
+      a{color:#38d9a9;text-decoration:none}
+      h1{font-size:clamp(2.8rem,8vw,5rem);letter-spacing:-.06em;margin:3rem 0 1rem}
+      p{color:#b8c7d9;line-height:1.8;font-size:1.05rem}
+      .panel{background:#102438;border:1px solid #234158;border-radius:1rem;padding:1.4rem;margin:1.2rem 0}
+      code{color:#8debd0}
+    </style>
+  </head>
+  <page route="/about">
+    <container class="wrap">
+      <nav><a href="/">XTML</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
+      <h1>About XTML</h1>
+      <p>XTML is an experimental, XML-like language for describing web experiences with a readable, structured syntax. The project is exploring how one source format could support simple HTML output today and a broader web development workflow over time.</p>
+      <div class="panel"><h2>Our direction</h2><p>Keep the language approachable, make project structure predictable, provide useful diagnostics, and build tools that work across Windows, macOS and Linux.</p></div>
+      <div class="panel"><h2>What XTML is today</h2><p>The current prototype parses a small XTML subset and compiles it to HTML. The compiler, project router, framework adapters and desktop Studio are evolving in stages.</p></div>
+      <p>See the <a href="https://github.com/anyelo888ra-ux/XTML">XTML repository</a> for source code, documentation and development progress.</p>
+    </container>
+  </page>
+</app>
