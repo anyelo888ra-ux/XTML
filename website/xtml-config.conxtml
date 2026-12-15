@@ -1,0 +1,9 @@
+<xtml-config version="1">
+  <project name="xtml-website" />
+  <pages directory="." index="index.xtml" />
+  <routing trailing-slash="never" case-sensitive="false">
+    <redirect from="/home" to="/" status="301" />
+    <redirect from="/articles" to="/blog" status="301" />
+  </routing>
+  <build output="../dist" target="html" />
+</xtml-config>
