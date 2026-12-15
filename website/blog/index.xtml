@@ -1,0 +1,25 @@
+<app name="XTMLBlog">
+  <head>
+    <title>XTML Blog</title>
+    <theme mode="dark" color="#07111f" accent="#38d9a9" />
+    <style>
+      body{background:#07111f;color:#edf7ff;font-family:Inter,system-ui,sans-serif}
+      .wrap{max-width:900px;margin:0 auto;padding:4rem 1.5rem}
+      nav{display:flex;gap:1.2rem;flex-wrap:wrap;border-bottom:1px solid #234158;padding:1rem 0}
+      a{color:#38d9a9;text-decoration:none}
+      h1{font-size:clamp(2.8rem,8vw,5rem);letter-spacing:-.06em;margin:3rem 0 1rem}
+      p{color:#b8c7d9;line-height:1.8}
+      article{background:#102438;border:1px solid #234158;border-radius:1rem;padding:1.5rem;margin:1.2rem 0}
+      .tag{color:#8debd0;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}
+    </style>
+  </head>
+  <page route="/blog">
+    <container class="wrap">
+      <nav><a href="/">XTML</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
+      <h1>XTML Blog</h1>
+      <p>Development notes, project updates and ideas behind the XTML language.</p>
+      <article><span class="tag">Development · Routing</span><h2><a href="/blog/post">Designing clean URLs in XTML</a></h2><p>How page folders and <code>index.xtml</code> can map to readable public URLs without exposing source extensions.</p><a href="/blog/post">Read the article →</a></article>
+      <p>More posts will appear here as the project grows.</p>
+    </container>
+  </page>
+</app>
