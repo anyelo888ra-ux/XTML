@@ -10,7 +10,7 @@ export function compileAdapter(source: string, target: FrameworkTarget): string 
     "  return React.createElement('div', { dangerouslySetInnerHTML: { __html: html } });",
     "}",
     ""
-  ].join("\\n");
+  ].join(String.fromCharCode(10));
   if (target === "next") return [
     'import React from "react";',
     "const html = " + encoded + ";",
@@ -18,12 +18,12 @@ export function compileAdapter(source: string, target: FrameworkTarget): string 
     "  return React.createElement('div', { dangerouslySetInnerHTML: { __html: html } });",
     "}",
     ""
-  ].join("\\n");
+  ].join(String.fromCharCode(10));
   return [
     "<script>",
     "  const html = " + encoded + ";",
     "</script>",
     "<div>{@html html}</div>",
     ""
-  ].join("\\n");
+  ].join(String.fromCharCode(10));
 }
