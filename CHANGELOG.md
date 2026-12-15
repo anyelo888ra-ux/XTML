@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### XTML 0.2 Core — in development
+
+- Added structured parser diagnostics with stable codes `XTML-E001` through `XTML-E004`.
+- Added source spans to AST nodes, including line, column and offset positions.
+- Added regression tests for diagnostic codes, severity and AST source locations.
+- Documented the diagnostic model and reserved warning-code namespace; warning emission is not implemented yet.
+
 - Fixed strict TypeScript nullability errors when parsing opening-tag names.
 - Added regression coverage for self-closing tags, HTML void elements and escaped attribute values.
 - Documented the parser's current supported element behavior and strict TypeScript guard.
