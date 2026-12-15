@@ -14,7 +14,17 @@ function option(args: string[], ...names: string[]): string | undefined {
 }
 
 function sourceArgument(args: string[]): string | undefined {
-  return args.find((arg) => !arg.startsWith("-"));
+  const valueOptions = new Set(["-o", "--output", "--target"]);
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (valueOptions.has(arg)) {
+      i++;
+      continue;
+    }
+    if (arg.startsWith("-")) continue;
+    return arg;
+  }
+  return undefined;
 }
 
 function countNodes(node: Node): number {
