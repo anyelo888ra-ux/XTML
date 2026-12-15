@@ -42,7 +42,7 @@ function printHelp(): void {
     "Usage: xtml <command> [options]",
     "",
     "Commands:",
-    "  build <file.xtml> [-o output.html] [--target html]  Compile XTML",
+    "  build <file.xtml> [-o output] [--target html|react|next|svelte]  Compile XTML",
     "  check <file.xtml>                                  Validate XTML syntax",
     "  inspect <file.xtml>                                Show parsed document summary",
     "  lint <file.xtml>                                   Run markup and accessibility checks",
@@ -61,7 +61,7 @@ function printHelp(): void {
     "",
     "Options:",
     "  -o, --output <file>   Output file for build",
-    "  --target <engine>     Output target (currently: html)",
+    "  --target <engine>     html, react, next or svelte (frameworks use HTML bridges)",
     "  -h, --help            Show command help",
     "",
     "Registry commands use XTML_REGISTRY_URL; publishing also requires XTML_REGISTRY_TOKEN."
