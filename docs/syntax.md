@@ -38,7 +38,7 @@ The compiler produces a standalone HTML document. It does not bundle external as
 
 ## Limitations and safety
 
-The v0.1 parser supports quoted attributes, comments, self-closing elements, standard HTML void elements such as `img`, `br` and `input`, and XML-style closing tags. Closing tags must match the most recently opened element; unexpected, mismatched and unclosed tags produce a syntax error. Errors for unexpected and mismatched tags include a line and column. The parser is intentionally small and not a full HTML parser. Embedded JavaScript executes with normal browser permissions. Do not compile or publish untrusted XTML source as a privileged application.
+The parser supports quoted attributes, comments, self-closing elements, standard HTML void elements such as `img`, `br` and `input`, and XML-style closing tags. Closing tags must match the most recently opened element; unexpected, mismatched and unclosed tags produce structured diagnostics with stable error codes and source positions. Every AST node now includes a source span. See [diagnostics.md](diagnostics.md) for the current diagnostic catalog. The parser is intentionally small and not a full HTML parser. Embedded JavaScript executes with normal browser permissions. Do not compile or publish untrusted XTML source as a privileged application.
 
 
 ## Multi-engine direction (planned)
