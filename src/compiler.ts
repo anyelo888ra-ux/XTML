@@ -57,9 +57,14 @@ export function parseXTML(source: string): Node {
       const selfClosing = inside.endsWith("/");
       const cleaned = selfClosing ? inside.slice(0, -1).trim() : inside;
       const nameMatch = cleaned.match(/^([A-Za-z][\w:-]*)/);
-      if (nameMatch === null) fail("Invalid opening tag.", "XTML-E003");
-      const tag = nameMatch[1].toLowerCase();
-      const attrs = parseAttributes(cleaned.slice(nameMatch[0].length));
+      if (nameMatch === null) {
+        throw new XTMLDiagnosticError(
+          createDiagnostic(source, "XTML-E003", "Invalid opening tag.", offset, offset + token.length)
+        );
+      }
+      const tagName = nameMatch[1];
+      const tag = tagName.toLowerCase();
+      const attrs = parseAttributes(cleaned.slice(tagName.length));
       const node: Node = {
         tag,
         attrs,
