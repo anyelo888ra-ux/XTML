@@ -1,29 +1,25 @@
 import { compileXTML } from "./compiler";
+
 export type FrameworkTarget = "react" | "next" | "svelte";
+
 export function compileAdapter(source: string, target: FrameworkTarget): string {
   const html = compileXTML(source);
   const encoded = JSON.stringify(html);
-  if (target === "react") return [
-    'import React from "react";',
-    "const html = " + encoded + ";",
-    "export default function XTMLView() {",
-    "  return React.createElement('div', { dangerouslySetInnerHTML: { __html: html } });",
-    "}",
-    ""
-  ].join(String.fromCharCode(10));
-  if (target === "next") return [
-    'import React from "react";',
-    "const html = " + encoded + ";",
-    "export default function Page() {",
-    "  return React.createElement('div', { dangerouslySetInnerHTML: { __html: html } });",
-    "}",
-    ""
-  ].join(String.fromCharCode(10));
-  return [
-    "<script>",
-    "  const html = " + encoded + ";",
-    "</script>",
-    "<div>{@html html}</div>",
-    ""
-  ].join(String.fromCharCode(10));
+  const lines = target === "react" || target === "next"
+    ? [
+        'import React from "react";',
+        "const html = " + encoded + ";",
+        "export default function " + (target === "next" ? "Page" : "XTMLView") + "() {",
+        '  return React.createElement("iframe", { title: "XTML document", srcDoc: html, sandbox: "allow-scripts", style: { width: "100%", minHeight: "100vh", border: 0 } });',
+        "}",
+        ""
+      ]
+    : [
+        "<script>",
+        "  const html = " + encoded + ";",
+        "</script>",
+        '<iframe title="XTML document" srcdoc={html} sandbox="allow-scripts" style="width:100%;min-height:100vh;border:0"></iframe>',
+        ""
+      ];
+  return lines.join(String.fromCharCode(10));
 }
