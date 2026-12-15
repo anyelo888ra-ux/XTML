@@ -1,0 +1,20 @@
+<app name="HelloXTML" version="0.1">
+  <head>
+    <title>Hello from XTML</title>
+    <theme mode="dark" color="#0b1220" accent="#20c997" />
+  </head>
+
+  <page route="/">
+    <container center="true">
+      <h1>Hello from XTML 👋</h1>
+      <text>This page is written in XTML and compiled into regular HTML, CSS and JavaScript.</text>
+      <button on:click="sayHello">Test XTML</button>
+    </container>
+  </page>
+
+  <script>
+    function sayHello() {
+      alert("XTML is running!");
+    }
+  </script>
+</app>
