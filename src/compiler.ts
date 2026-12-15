@@ -79,7 +79,8 @@ function textContent(node: Node): string {
 }
 
 function renderNode(node: Node): string {
-  if (["head", "title", "theme", "script", "style", "app"].includes(node.tag)) return node.children.map((child) => typeof child === "string" ? escapeHTML(child) : renderNode(child)).join("");
+  if (["head", "title", "theme", "script", "style"].includes(node.tag)) return "";
+  if (node.tag === "app") return node.children.map((child) => typeof child === "string" ? escapeHTML(child) : renderNode(child)).join("");
   if (node.tag === "page") {
     const route = node.attrs.route ?? "/";
     return `<main data-xtml-route="${escapeHTML(route)}">${node.children.map((child) => typeof child === "string" ? escapeHTML(child) : renderNode(child)).join("")}</main>`;
