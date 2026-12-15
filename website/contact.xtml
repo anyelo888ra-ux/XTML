@@ -1,0 +1,25 @@
+<app name="XTMLContact">
+  <head>
+    <title>Contact XTML</title>
+    <theme mode="dark" color="#07111f" accent="#38d9a9" />
+    <style>
+      body{background:#07111f;color:#edf7ff;font-family:Inter,system-ui,sans-serif}
+      .wrap{max-width:850px;margin:0 auto;padding:4rem 1.5rem}
+      nav{display:flex;gap:1.2rem;flex-wrap:wrap;border-bottom:1px solid #234158;padding:1rem 0}
+      a{color:#38d9a9;text-decoration:none}
+      h1{font-size:clamp(2.8rem,8vw,5rem);letter-spacing:-.06em;margin:3rem 0 1rem}
+      p{color:#b8c7d9;line-height:1.8;font-size:1.05rem}
+      .panel{background:#102438;border:1px solid #234158;border-radius:1rem;padding:1.4rem;margin:1.2rem 0}
+    </style>
+  </head>
+  <page route="/contact">
+    <container class="wrap">
+      <nav><a href="/">XTML</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
+      <h1>Contact</h1>
+      <p>Have a question, found a bug, or want to contribute to XTML? The public repository is the best place to start.</p>
+      <div class="panel"><h2>Report an issue</h2><p>Describe what happened, include a minimal example when possible, and share the error message.</p><a href="https://github.com/anyelo888ra-ux/XTML/issues">Open XTML issues →</a></div>
+      <div class="panel"><h2>Contribute</h2><p>Read the contribution guidelines before proposing changes.</p><a href="https://github.com/anyelo888ra-ux/XTML/blob/main/CONTRIBUTING.md">Contribution guide →</a></div>
+      <p>No contact email or support service is published here yet.</p>
+    </container>
+  </page>
+</app>
