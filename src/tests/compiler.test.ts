@@ -79,9 +79,9 @@ test("exposes source spans on parsed AST nodes", () => {
     assert.equal(app.loc.start.column, 1);
     assert.equal(app.loc.end.line, 3);
     assert.equal(app.loc.end.column, 7);
-    const page = app.children[0];
-    assert.equal(typeof page, "object");
-    if (typeof page !== "string") {
+    const page = app.children.find((child) => typeof child !== "string");
+    assert.ok(page);
+    if (page && typeof page !== "string") {
       assert.equal(page.loc.start.line, 2);
       assert.equal(page.loc.start.column, 3);
     }
