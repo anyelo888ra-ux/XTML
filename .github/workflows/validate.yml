@@ -1,0 +1,63 @@
+
+name: C00LKIDD-AI Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required documentation
+        run: |
+          files=(
+            README.md
+            AGENTS.md
+            CHATGPT.md
+            chatgpt-prompt.md
+            CONTRIBUTING.md
+            SECURITY.md
+            CHANGELOG.md
+          )
+
+          missing=0
+
+          for file in "${files[@]}"; do
+            if [ -f "$file" ]; then
+              echo "OK: $file"
+            else
+              echo "MISSING: $file"
+              missing=1
+            fi
+          done
+
+          if [ "$missing" -ne 0 ]; then
+            echo "Repository validation failed."
+            exit 1
+          fi
+
+          echo "All required documentation files exist."
+
+      - name: Check assets directory
+        run: |
+          if [ -d "assets" ]; then
+            echo "OK: assets directory exists."
+          else
+            echo "MISSING: assets directory"
+            exit 1
+          fi
+
+      - name: Validation completed
+        run: echo "C00LKIDD-AI validation passed!"

@@ -1,0 +1,96 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512"
+     height="512"
+     viewBox="0 0 512 512"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">C00LKIDD-AI Logo</title>
+  <desc id="desc">Futuristic cyan and blue C00LKIDD-AI emblem.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101c38"/>
+      <stop offset="100%" stop-color="#050a16"/>
+    </linearGradient>
+
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="55%" stop-color="#258cff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+
+  <!-- Outer frame -->
+  <rect x="35" y="35" width="442" height="442"
+        rx="85" fill="none"
+        stroke="url(#cyan)" stroke-width="4"
+        opacity=".65"/>
+
+  <!-- Circuit decorations -->
+  <g fill="none" stroke="#00d9ff"
+     stroke-width="5" stroke-linecap="round" opacity=".75">
+    <path d="M95 155H145L170 180"/>
+    <path d="M417 155H367L342 180"/>
+    <path d="M95 357H145L170 332"/>
+    <path d="M417 357H367L342 332"/>
+  </g>
+
+  <g fill="#00e5ff" filter="url(#glow)">
+    <circle cx="95" cy="155" r="7"/>
+    <circle cx="417" cy="155" r="7"/>
+    <circle cx="95" cy="357" r="7"/>
+    <circle cx="417" cy="357" r="7"/>
+  </g>
+
+  <!-- Main C emblem -->
+  <path d="M322 155
+           A125 125 0 1 0 322 357"
+        fill="none"
+        stroke="url(#cyan)"
+        stroke-width="39"
+        stroke-linecap="round"
+        filter="url(#glow)"/>
+
+  <!-- AI core -->
+  <g transform="translate(258 256)">
+    <path d="M0 -75L65 -37V37L0 75L-65 37V-37Z"
+          fill="#0d2344"
+          stroke="#00e5ff"
+          stroke-width="5"/>
+
+    <path d="M-29 -20H29M-29 0H29M-29 20H17"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="8"
+          stroke-linecap="round"/>
+
+    <circle cx="0" cy="-95" r="7" fill="#00e5ff"/>
+    <circle cx="82" cy="0" r="7" fill="#00e5ff"/>
+    <circle cx="0" cy="95" r="7" fill="#00e5ff"/>
+    <circle cx="-82" cy="0" r="7" fill="#00e5ff"/>
+  </g>
+
+  <!-- Bottom label -->
+  <text x="256" y="440"
+        text-anchor="middle"
+        fill="#d8f5ff"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="23"
+        font-weight="bold"
+        letter-spacing="5">
+    C00LKIDD-AI
+  </text>
+</svg>

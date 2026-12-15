@@ -1,0 +1,90 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512"
+     height="512"
+     viewBox="0 0 512 512"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">ChatGPT Collaboration Icon</title>
+  <desc id="desc">Original futuristic AI assistant collaboration symbol.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142849"/>
+      <stop offset="100%" stop-color="#080d1b"/>
+    </linearGradient>
+
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="55%" stop-color="#368cff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="url(#background)"/>
+
+  <!-- Border -->
+  <rect x="35" y="35" width="442" height="442" rx="85"
+        fill="none" stroke="url(#cyan)"
+        stroke-width="4" opacity=".6"/>
+
+  <!-- Assistant head -->
+  <rect x="112" y="110" width="288" height="245"
+        rx="85" fill="#102342"
+        stroke="url(#cyan)" stroke-width="9"
+        filter="url(#glow)"/>
+
+  <!-- Antenna -->
+  <path d="M256 110V77"
+        stroke="#00e5ff" stroke-width="9"
+        stroke-linecap="round"/>
+  <circle cx="256" cy="65" r="15"
+          fill="#00e5ff" filter="url(#glow)"/>
+
+  <!-- Eyes -->
+  <g fill="#00e5ff" filter="url(#glow)">
+    <rect x="170" y="190" width="48" height="55" rx="20"/>
+    <rect x="294" y="190" width="48" height="55" rx="20"/>
+  </g>
+
+  <!-- Smile -->
+  <path d="M190 285Q256 330 322 285"
+        fill="none" stroke="#ffffff"
+        stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Connection nodes -->
+  <g stroke="#00d9ff" stroke-width="6" fill="none">
+    <path d="M112 220H75V180"/>
+    <path d="M400 220H437V180"/>
+    <path d="M180 355L150 390V415"/>
+    <path d="M332 355L362 390V415"/>
+  </g>
+
+  <g fill="#00e5ff">
+    <circle cx="75" cy="180" r="9"/>
+    <circle cx="437" cy="180" r="9"/>
+    <circle cx="150" cy="415" r="9"/>
+    <circle cx="362" cy="415" r="9"/>
+  </g>
+
+  <!-- Label -->
+  <text x="256" y="445"
+        text-anchor="middle"
+        fill="#d8f5ff"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="27"
+        font-weight="bold"
+        letter-spacing="5">
+    CHATGPT
+  </text>
+</svg>

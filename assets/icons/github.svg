@@ -1,0 +1,104 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512"
+     height="512"
+     viewBox="0 0 512 512"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">GitHub Icon</title>
+  <desc id="desc">GitHub collaboration icon in a futuristic cyan style.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142849"/>
+      <stop offset="100%" stop-color="#070d19"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#398cff"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+
+  <!-- Outer frame -->
+  <rect x="35" y="35" width="442" height="442"
+        rx="85" fill="none"
+        stroke="url(#accent)" stroke-width="4"
+        opacity=".65"/>
+
+  <!-- Circuit decorations -->
+  <g fill="none" stroke="#00d9ff"
+     stroke-width="5" opacity=".65">
+    <path d="M65 180H110L135 205"/>
+    <path d="M447 180H402L377 205"/>
+    <path d="M65 340H110L135 315"/>
+    <path d="M447 340H402L377 315"/>
+  </g>
+
+  <g fill="#00e5ff" filter="url(#glow)">
+    <circle cx="65" cy="180" r="7"/>
+    <circle cx="447" cy="180" r="7"/>
+    <circle cx="65" cy="340" r="7"/>
+    <circle cx="447" cy="340" r="7"/>
+  </g>
+
+  <!-- Octocat-inspired silhouette -->
+  <g transform="translate(256 235)"
+     fill="#eaf8ff"
+     stroke="#00d9ff"
+     stroke-width="4"
+     stroke-linejoin="round">
+
+    <path d="M-103 -95
+             L-78 -32
+             Q-112 -5 -112 42
+             Q-112 115 -45 137
+             L-45 105
+             Q-64 91 -64 67
+             Q-64 29 -27 29
+             Q0 43 27 29
+             Q64 29 64 67
+             Q64 91 45 105
+             L45 137
+             Q112 115 112 42
+             Q112 -5 78 -32
+             L103 -95
+             L43 -69
+             Q0 -83 -43 -69
+             Z"/>
+
+    <!-- Eyes -->
+    <g fill="#102342" stroke="none">
+      <circle cx="-39" cy="0" r="9"/>
+      <circle cx="39" cy="0" r="9"/>
+    </g>
+
+    <!-- Body details -->
+    <path d="M-45 137V164M45 137V164"
+          fill="none" stroke="#00d9ff"
+          stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- Label -->
+  <text x="256" y="445"
+        text-anchor="middle"
+        fill="#d8f5ff"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="30"
+        font-weight="bold"
+        letter-spacing="6">
+    GITHUB
+  </text>
+</svg>

@@ -1,0 +1,95 @@
+
+# ==========================================
+# C00LKIDD-AI - Git Ignore
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+secrets/
+credentials/
+*_secret
+*_credentials.json
+
+# Dependencies
+node_modules/
+vendor/
+bower_components/
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+coverage/
+.next-cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+logs/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editors and IDEs
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+.cache/
+.parcel-cache/
+.turbo/
+
+# Testing
+playwright-report/
+test-results/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Package archives
+*.zip
+*.tar
+*.gz
+*.rar
+
+# Local configuration
+.vercel/
+.netlify/
+.firebase/
+
+# Generated documentation
+site/
+
+# Optional local files
+.local/
+.localdata/

@@ -1,0 +1,128 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200"
+     height="360"
+     viewBox="0 0 1200 360"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">C00LKIDD-AI</title>
+  <desc id="desc">A futuristic AI collaboration project banner.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d1b"/>
+      <stop offset="55%" stop-color="#101b35"/>
+      <stop offset="100%" stop-color="#071521"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="50%" stop-color="#398cff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+
+    <radialGradient id="glow">
+      <stop offset="0%" stop-color="#087cff" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#087cff" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none"
+            stroke="#6cbfff" stroke-opacity=".08"/>
+    </pattern>
+
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="360" rx="24" fill="url(#background)"/>
+  <rect width="1200" height="360" rx="24" fill="url(#grid)"/>
+
+  <!-- Ambient glow -->
+  <ellipse cx="940" cy="175" rx="350" ry="230" fill="url(#glow)"/>
+
+  <!-- Decorative circuit lines -->
+  <g fill="none" stroke="url(#accent)" stroke-width="2"
+     opacity=".55">
+    <path d="M0 85H150L185 120H280"/>
+    <path d="M1200 80H1080L1040 120H950"/>
+    <path d="M0 285H190L230 245H310"/>
+    <path d="M1200 290H1050L1010 250H900"/>
+  </g>
+
+  <g fill="#00d9ff" filter="url(#softGlow)">
+    <circle cx="150" cy="85" r="4"/>
+    <circle cx="280" cy="120" r="4"/>
+    <circle cx="1080" cy="80" r="4"/>
+    <circle cx="950" cy="120" r="4"/>
+    <circle cx="190" cy="285" r="4"/>
+    <circle cx="1050" cy="290" r="4"/>
+  </g>
+
+  <!-- Central emblem -->
+  <g transform="translate(950 180)">
+    <circle r="105" fill="#0a1830"
+            stroke="#287bff" stroke-opacity=".55" stroke-width="2"/>
+    <circle r="85" fill="none"
+            stroke="url(#accent)" stroke-width="2"
+            stroke-dasharray="12 8"/>
+
+    <path d="M-38 -38H15L42 -11V38H-38Z"
+          fill="none" stroke="#00d9ff"
+          stroke-width="5" stroke-linejoin="round"/>
+
+    <path d="M-15 -12H18M-15 5H18M-15 22H8"
+          stroke="#ffffff" stroke-width="5"
+          stroke-linecap="round"/>
+  </g>
+
+  <!-- Main title -->
+  <text x="95" y="155"
+        fill="#ffffff"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="67"
+        font-weight="900"
+        letter-spacing="2">
+    C00LKIDD-AI
+  </text>
+
+  <!-- Accent line -->
+  <rect x="98" y="180" width="340" height="5"
+        rx="3" fill="url(#accent)"/>
+
+  <!-- Subtitle -->
+  <text x="100" y="225"
+        fill="#b9cce5"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="23"
+        letter-spacing="3">
+    AI COLLABORATION WORKSPACE
+  </text>
+
+  <text x="100" y="275"
+        fill="#8299b9"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="17">
+    Humans and AI building projects together.
+  </text>
+
+  <!-- Footer label -->
+  <text x="100" y="325"
+        fill="#00d9ff"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="12"
+        letter-spacing="3">
+    INDEPENDENT COMMUNITY PROJECT
+  </text>
+
+  <rect x="0" y="0" width="1200" height="360"
+        rx="24" fill="none"
+        stroke="#398cff" stroke-opacity=".35"/>
+</svg>
