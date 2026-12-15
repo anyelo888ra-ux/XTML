@@ -86,10 +86,12 @@ export async function installPackages(options: { cwd?: string; registry: string 
     if (!version) throw new Error("No version of " + name + " satisfies " + range);
     const release = metadata.versions[version];
     const errors = validatePackageManifest(release.manifest);
-    if (errors.length || release.manifest.name !== name || release.manifest.version !== version) throw new Error("Registry returned an invalid manifest for " + name + "@" + version);
+    if (errors.length || release.manifest.name !== name || release.manifest.version !== version || !release.files || typeof release.files !== "object") throw new Error("Registry returned an invalid manifest for " + name + "@" + version);
+    if (typeof release.files["xtml.package.json"] !== "string") throw new Error("Registry package is missing xtml.package.json: " + name);
     selected.set(name, version);
     const integrity = digest(release.files);
     const packageDir = path.join(cwd, "node_modules", name);
+    await rm(packageDir, { recursive: true, force: true });
     for (const [file, content] of Object.entries(release.files)) {
       const safe = safeRelativeFile(file);
       if (typeof content !== "string") throw new Error("Invalid file content in " + name + ": " + file);
@@ -104,6 +106,17 @@ export async function installPackages(options: { cwd?: string; registry: string 
   }
   await writeFile(lockPath, JSON.stringify(lock, null, 2) + "\n", "utf8");
   return lock;
+}
+
+async function collectInstalledFiles(root: string, current = root): Promise<Record<string, string>> {
+  const files: Record<string, string> = {};
+  for (const entry of await readdir(current, { withFileTypes: true })) {
+    const full = path.join(current, entry.name);
+    if (entry.isSymbolicLink()) continue;
+    if (entry.isDirectory()) Object.assign(files, await collectInstalledFiles(root, full));
+    else if (entry.isFile()) files[path.relative(root, full).split(path.sep).join("/")] = await readFile(full, "utf8");
+  }
+  return files;
 }
 
 async function collectInstalledFiles(root: string, current = root): Promise<Record<string, string>> {
@@ -143,9 +156,6 @@ export async function verifyLockfile(cwd = process.cwd()): Promise<string[]> {
   }
   return issues;
 }
-
-
-import { readdir } from "node:fs/promises";
 
 async function collectPackageFiles(root: string, current = root): Promise<Record<string, string>> {
   const files: Record<string, string> = {};
