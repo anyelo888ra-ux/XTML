@@ -1,0 +1,7 @@
+{
+  "name": "example-plugin",
+  "version": "0.1.0",
+  "description": "Example XTML plugin manifest",
+  "entry": "dist/index.js",
+  "xtml": "^0.5.0"
+}
