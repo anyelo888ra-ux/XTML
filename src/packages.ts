@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { validatePackageManifest, type PackageManifest } from "./ecosystem";
 
@@ -106,6 +106,17 @@ export async function installPackages(options: { cwd?: string; registry: string 
   return lock;
 }
 
+async function collectInstalledFiles(root: string, current = root): Promise<Record<string, string>> {
+  const files: Record<string, string> = {};
+  for (const entry of await readdir(current, { withFileTypes: true })) {
+    const full = path.join(current, entry.name);
+    if (entry.isSymbolicLink()) continue;
+    if (entry.isDirectory()) Object.assign(files, await collectInstalledFiles(root, full));
+    else if (entry.isFile()) files[path.relative(root, full).split(path.sep).join("/")] = await readFile(full, "utf8");
+  }
+  return files;
+}
+
 export async function verifyLockfile(cwd = process.cwd()): Promise<string[]> {
   const root = path.resolve(cwd);
   const lock = JSON.parse(await readFile(path.join(root, "xtml.lock.json"), "utf8")) as XTMLLockfile;
@@ -114,9 +125,21 @@ export async function verifyLockfile(cwd = process.cwd()): Promise<string[]> {
   for (const [name, entry] of Object.entries(lock.packages)) {
     const packageDir = path.join(root, "node_modules", name);
     if (!safePackageName(name)) { issues.push("Invalid package name in lockfile: " + name); continue; }
-    for (const dependency of Object.keys(entry.dependencies ?? {})) if (!safePackageName(dependency)) issues.push("Invalid dependency name in " + name + ": " + dependency);
-    try { await readFile(path.join(packageDir, "xtml.package.json"), "utf8"); }
-    catch { issues.push("Missing installed package: " + name + "@" + entry.version); }
+    try {
+      const files = await collectInstalledFiles(packageDir);
+      const installed = JSON.parse(files["xtml.package.json"] ?? "null") as PackageManifest | null;
+      if (!installed || installed.name !== name || installed.version !== entry.version) {
+        issues.push("Installed package metadata mismatch: " + name + "@" + entry.version);
+        continue;
+      }
+      if (digest(files) !== entry.integrity) issues.push("Integrity mismatch: " + name + "@" + entry.version);
+      for (const dependency of Object.keys(entry.dependencies ?? {})) {
+        if (!safePackageName(dependency)) issues.push("Invalid dependency name in " + name + ": " + dependency);
+        else if (!lock.packages[dependency]) issues.push("Missing dependency in lockfile: " + dependency + " (required by " + name + ")");
+      }
+    } catch {
+      issues.push("Missing or unreadable installed package: " + name + "@" + entry.version);
+    }
   }
   return issues;
 }
