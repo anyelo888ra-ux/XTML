@@ -117,7 +117,7 @@ xtml build pages/home.xtml --target next -o app/page.tsx
 xtml build pages/home.xtml --target svelte -o src/XTMLView.svelte
 ```
 
-The React and Next.js targets generate TSX components that embed compiled HTML. The Svelte target generates a component using Svelte's `{@html}` block. React/Next.js output requires React in the host project.
+The React and Next.js targets generate TSX components that render the compiled full document in a sandboxed iframe. The Svelte target generates an iframe-based Svelte component. React/Next.js output requires React in the host project.
 
 These are HTML bridge adapters, not native framework component compilation. They do not yet translate XTML components into idiomatic React/Svelte components, provide hydration boundaries, map server/client components, or configure a complete Next.js application. Only include trusted XTML source in HTML bridge output because embedded scripts and HTML are part of the generated document.
 
