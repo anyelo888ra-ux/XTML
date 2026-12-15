@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed parser behavior so mismatched, unexpected and unclosed tags produce clear syntax errors.
+- Added parser regression tests for malformed nesting, comments and literal less-than text.
+- Fixed CLI positional file detection when options appear before the input path.
+
 - Added the planned cross-platform release pipeline design for Windows installers, macOS disk images, Linux AppImages and optional Debian packages.
 - Specified tag-based GitHub Releases, canonical versioning, changelog-derived release descriptions, checksums and required platform build validation.
 - Documented that automated desktop packaging will be enabled after the native Rust compiler and XTML Studio exist.
