@@ -53,7 +53,7 @@ Only WebAssembly plugins are accepted by `xtml plugin run`. The current ABI expo
 
 ## Framework targets
 
-The React and Next.js targets currently generate TSX HTML-bridge components; Svelte generates a component using `{@html}`. They are not native component transforms yet. HTML remains the full compiler target.
+The React and Next.js targets currently generate TSX iframe bridges; Svelte generates an iframe-based component. They are not native component transforms yet. HTML remains the full compiler target.
 
 ## Command engine direction
 
