@@ -120,3 +120,39 @@ export async function verifyLockfile(cwd = process.cwd()): Promise<string[]> {
   }
   return issues;
 }
+
+
+import { readdir } from "node:fs/promises";
+
+async function collectPackageFiles(root: string, current = root): Promise<Record<string, string>> {
+  const files: Record<string, string> = {};
+  for (const entry of await readdir(current, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git" || entry.name === "dist" || entry.name === "coverage") continue;
+    const full = path.join(current, entry.name);
+    if (entry.isSymbolicLink()) continue;
+    if (entry.isDirectory()) Object.assign(files, await collectPackageFiles(root, full));
+    else if (entry.isFile()) {
+      const relative = path.relative(root, full).split(path.sep).join("/");
+      if (relative === "xtml.lock.json") continue;
+      const content = await readFile(full);
+      if (content.length > 1024 * 1024) throw new Error("Package file exceeds 1 MiB: " + relative);
+      files[relative] = content.toString("utf8");
+    }
+  }
+  return files;
+}
+
+export async function publishPackage(options: { cwd?: string; registry: string; token: string }): Promise<void> {
+  const cwd = path.resolve(options.cwd ?? process.cwd());
+  const manifest = await readManifest(path.join(cwd, "xtml.package.json"));
+  if (!options.token) throw new Error("Set XTML_REGISTRY_TOKEN before publishing.");
+  const files = await collectPackageFiles(cwd);
+  files["xtml.package.json"] = JSON.stringify(manifest, null, 2) + "\n";
+  const url = options.registry.replace(/\/+$/, "") + "/packages/" + encodeURIComponent(manifest.name);
+  const response = await fetch(url, {
+    method: "PUT",
+    headers: { authorization: "Bearer " + options.token, "content-type": "application/json" },
+    body: JSON.stringify({ manifest, files })
+  });
+  if (!response.ok) throw new Error("Publish failed (" + response.status + "): " + await response.text());
+}
