@@ -4,6 +4,20 @@
 
 ### XTML 0.5 Ecosystem — foundations in development
 
+### XTML 0.5 Ecosystem — expanded implementation
+
+- Added registry-backed dependency installation with transitive resolution, supported version ranges, integrity hashes and `xtml.lock.json`.
+- Added lockfile verification and safe replacement of package installation folders.
+- Added a self-hostable registry HTTP service with public package reads and token-authenticated publishing.
+- Added `xtml publish` and `xtml registry serve`; the official public registry is not deployed.
+- Added a compute-only WebAssembly plugin runner with a bounded memory import, no host APIs and a worker timeout.
+- Added an initial XTML source formatter.
+- Added React, Next.js and Svelte HTML-bridge build targets; native framework component transforms remain future work.
+- Added registry, package installation, lockfile, formatter, version-range and adapter tests.
+- Documented self-hosting, package publishing, plugin ABI, formatter and adapter limitations.
+- Kept the official package version at 0.1.0 pending completion and acceptance of the agreed Core and Ecosystem milestones.
+
+
 - Added `xtml.package.json` validation and `xtml init` project-manifest scaffolding.
 - Added `xtml packages` to list declared dependencies without pretending to install them.
 - Added `xtml.plugin.json` validation through `xtml plugin check`; plugin code is not loaded or executed.
