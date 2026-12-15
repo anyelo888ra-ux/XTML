@@ -28,14 +28,17 @@ test("escapes plain text", () => {
 test("rejects mismatched closing tags with a source location", () => {
   assert.throws(
     () => parseXTML("<app>\n  <page></app>"),
-    /XTML syntax error at 2:\d+: Expected <\\/page> but found <\\/app>/
+    (error: unknown) => error instanceof Error
+      && error.message.includes("XTML syntax error at 2:")
+      && error.message.includes("Expected </page> but found </app>")
   );
 });
 
 test("rejects unclosed elements", () => {
   assert.throws(
     () => parseXTML("<app><page>"),
-    /missing closing tag <\\/page>/
+    (error: unknown) => error instanceof Error
+      && error.message.includes("missing closing tag </page>")
   );
 });
 
