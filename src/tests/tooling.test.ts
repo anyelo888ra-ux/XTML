@@ -27,14 +27,14 @@ test("supports exact, caret, tilde and minimum version ranges", () => {
 test("generates a React component bridge", () => {
   const output = compileAdapter("<app><page><h1>Hello</h1></page></app>", "react");
   assert.match(output, /import React from "react"/);
-  assert.match(output, /dangerouslySetInnerHTML/);
+  assert.match(output, /srcDoc/);
   assert.match(output, /export default function XTMLView/);
 });
 
 test("generates a Next.js page bridge", () => {
   const output = compileAdapter("<app><page><h1>Hello</h1></page></app>", "next");
   assert.match(output, /export default function Page/);
-  assert.match(output, /dangerouslySetInnerHTML/);
+  assert.match(output, /srcDoc/);
 });
 
 test("generates a Svelte component bridge", () => {
