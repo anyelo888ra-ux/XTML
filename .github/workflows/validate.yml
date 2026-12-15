@@ -1,5 +1,4 @@
-
-name: C00LKIDD-AI Validation
+name: XTML and repository validation
 
 on:
   push:
@@ -13,14 +12,28 @@ permissions:
 
 jobs:
   validate:
-    name: Validate repository
+    name: Validate XTML
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check required documentation
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build and test compiler
+        run: npm test
+
+      - name: Build official website from XTML
+        run: npm run build:website
+
+      - name: Check required collaboration documentation
         run: |
           files=(
             README.md
@@ -31,33 +44,9 @@ jobs:
             SECURITY.md
             CHANGELOG.md
           )
-
-          missing=0
-
           for file in "${files[@]}"; do
-            if [ -f "$file" ]; then
-              echo "OK: $file"
-            else
-              echo "MISSING: $file"
-              missing=1
-            fi
+            test -f "$file" || { echo "MISSING: $file"; exit 1; }
+            echo "OK: $file"
           done
-
-          if [ "$missing" -ne 0 ]; then
-            echo "Repository validation failed."
-            exit 1
-          fi
-
-          echo "All required documentation files exist."
-
-      - name: Check assets directory
-        run: |
-          if [ -d "assets" ]; then
-            echo "OK: assets directory exists."
-          else
-            echo "MISSING: assets directory"
-            exit 1
-          fi
-
-      - name: Validation completed
-        run: echo "C00LKIDD-AI validation passed!"
+          test -d assets
+          echo "C00LKIDD-AI validation passed!"
