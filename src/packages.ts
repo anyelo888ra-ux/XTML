@@ -150,13 +150,13 @@ import { readdir } from "node:fs/promises";
 async function collectPackageFiles(root: string, current = root): Promise<Record<string, string>> {
   const files: Record<string, string> = {};
   for (const entry of await readdir(current, { withFileTypes: true })) {
-    if (entry.name === "node_modules" || entry.name === ".git" || entry.name === "dist" || entry.name === "coverage") continue;
+    if (entry.name === "node_modules" || entry.name === ".git" || entry.name === "coverage" || entry.name === "data" || entry.name === "secrets" || entry.name === "credentials" || entry.name.startsWith(".env")) continue;
     const full = path.join(current, entry.name);
     if (entry.isSymbolicLink()) continue;
     if (entry.isDirectory()) Object.assign(files, await collectPackageFiles(root, full));
     else if (entry.isFile()) {
       const relative = path.relative(root, full).split(path.sep).join("/");
-      if (relative === "xtml.lock.json") continue;
+      if (relative === "xtml.lock.json" || relative.endsWith(".pem") || relative.endsWith(".key") || relative.includes("/.env")) continue;
       const content = await readFile(full);
       if (content.length > 1024 * 1024) throw new Error("Package file exceeds 1 MiB: " + relative);
       files[relative] = content.toString("utf8");
