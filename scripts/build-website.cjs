@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 
-const { mkdir, readFile, readdir, writeFile } = require("node:fs/promises");
+const { cp, mkdir, readFile, readdir, writeFile } = require("node:fs/promises");
 const path = require("node:path");
 const { compileXTML } = require("../dist/compiler.js");
 
@@ -77,6 +77,11 @@ async function main() {
 
     console.log(`  ${route.padEnd(18)} ${path.relative(root, sourcePath)} -> ${path.relative(root, outputPath)}`);
   }
+
+  await cp(path.join(websiteDirectory, "assets"), path.join(outputDirectory, "assets"), {
+    recursive: true,
+    force: true
+  });
 
   await writeFile(
     path.join(outputDirectory, "xtml-routes.json"),
