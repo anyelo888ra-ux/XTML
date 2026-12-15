@@ -19,7 +19,8 @@
       <h1>About XTML</h1>
       <p>XTML is an experimental, XML-like language for describing web experiences with a readable, structured syntax. The project is exploring how one source format could support simple HTML output today and a broader web development workflow over time.</p>
       <div class="panel"><h2>Our direction</h2><p>Keep the language approachable, make project structure predictable, provide useful diagnostics, and build tools that work across Windows, macOS and Linux.</p></div>
-      <div class="panel"><h2>What XTML is today</h2><p>The current prototype parses a small XTML subset and compiles it to HTML. Its CLI now includes early package-manifest validation, plugin-manifest validation and a linter for basic markup and accessibility checks.</p></div>\n      <div class="panel"><h2>What is still being built</h2><p>Package installation, dependency resolution, a public registry, plugin execution, project routing, framework adapters and XTML Studio are not implemented yet. XTML remains version 0.1.0 while its Core milestone is completed.</p></div>
+      <div class="panel"><h2>What XTML is today</h2><p>The current prototype parses a small XTML subset and compiles it to HTML. Its CLI now includes early package-manifest validation, plugin-manifest validation and a linter for basic markup and accessibility checks.</p></div>
+      <div class="panel"><h2>What is still being built</h2><p>Package installation, dependency resolution, a public registry, plugin execution, project routing, framework adapters and XTML Studio are not implemented yet. XTML remains version 0.1.0 while its Core milestone is completed.</p></div>
       <p>See the <a href="https://github.com/anyelo888ra-ux/XTML">XTML repository</a> for source code, documentation and development progress.</p>
     </container>
   </page>
