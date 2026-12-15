@@ -1,6 +1,6 @@
 # XTML multi-engine system
 
-Status: architecture proposal for future versions. This is not a claim that the current v0.1 compiler already bundles these frameworks.
+Status: architecture proposal for future versions. This is not a claim that the current compiler already bundles these frameworks.
 
 ## Goal
 
@@ -21,7 +21,7 @@ XTML is the authoring language and coordinator. It should not fork into four sep
 - **single** — use one chosen engine for the whole application.
 - **hybrid** — use more than one engine in explicitly bounded parts of the application.
 
-Illustrative future configuration (not supported by v0.1):
+Illustrative future configuration (not supported by the current prototype):
 
 ```json
 {
@@ -32,6 +32,12 @@ Illustrative future configuration (not supported by v0.1):
 ```
 
 A developer could narrow this to one engine, such as `engines: ["svelte"]`, or request a hybrid project. XTML should report which engines were selected and why.
+
+## Project configuration and routing
+
+The project-level configuration filename is `xtml-config.conxtml`. The proposed schema defines project metadata, a pages directory, URL rules, redirects and build output. Page files use a file-based route convention: `pages/index.xtml` maps to `/`, `pages/about.xtml` maps to `/about`, and `pages/blog/index.xtml` maps to `/blog`. The source extension is never exposed in public URLs.
+
+See [routing.md](routing.md) for the complete proposal and validation requirements. The current compiler does not yet load project configuration or generate a route manifest.
 
 ## Important technical boundaries
 
@@ -45,6 +51,9 @@ A developer could narrow this to one engine, such as `engines: ["svelte"]`, or r
 ## Proposed architecture
 
 - **XTML parser and AST:** parse source and preserve source locations for diagnostics.
+- **Project/config parser:** load and validate `xtml-config.conxtml` without executing scripts.
+- **Page discovery and route planner:** scan configured page roots, normalize paths, detect collisions and build a source-to-route manifest.
+- **Redirect validator:** validate redirect paths, duplicate sources and loops; emit hosting-compatible redirect output.
 - **Project analyzer:** inspect XTML declarations, dependencies and requested capabilities.
 - **Build planner:** resolve auto/single/hybrid mode and validate combinations.
 - **Engine adapters:** separate adapters for native HTML, React, Next.js and Svelte. Each owns version checks, transforms and output contracts.
@@ -52,15 +61,14 @@ A developer could narrow this to one engine, such as `engines: ["svelte"]`, or r
 - **Output orchestrator:** emit static files for HTML-only projects, or framework build artifacts when a framework is selected.
 - **Diagnostics and cache:** explain decisions, cache deterministic transforms and show useful errors.
 
-## Suggested rollout
+## Agreed release milestones
 
-1. **0.2 — language foundations:** stronger parser diagnostics, source locations, configuration, validation and snapshots.
-2. **0.3 — engine planner:** implement auto/single/hybrid configuration and a readable build-plan command. Initially keep HTML as the only executable adapter.
-3. **0.4 — React adapter:** compile and test isolated React components with pinned dependencies.
-4. **0.5 — Svelte adapter:** add Svelte component builds and explicit island boundaries.
-5. **0.6 — Next.js adapter:** integrate a Next.js application structure, routing and server/client boundaries.
-6. **0.7 — hybrid mode:** combine tested adapters with documented interoperability limits.
-7. **1.0 — stability:** compatibility matrix, migration guide, performance tests, security review and production documentation.
+1. **XTML 0.2 — Core:** robust language foundations, structured diagnostics, source locations, project configuration, page discovery, clean file-based routes, redirect validation, CLI project checks and core tests.
+2. **XTML 0.5 — Ecosystem:** package/plugin foundations, framework adapters for HTML/React/Next.js/Svelte, hybrid boundaries and project tooling.
+3. **XTML 0.8 — Studio:** cross-platform XTML Studio with editor, terminal, preview, diagnostics, project navigation and debugging workflows.
+4. **XTML 1.0 — Launch:** stable language and config specifications, migration guide, compatibility matrix, performance tests, security review and production documentation.
+
+Milestones are delivered in this order. A feature is not considered implemented until it has working code and automated tests.
 
 ## Non-goals
 
@@ -72,4 +80,4 @@ A developer could narrow this to one engine, such as `engines: ["svelte"]`, or r
 
 ## Current implementation
 
-The v0.1 compiler parses a small XML-like XTML subset and emits a standalone HTML document with CSS and JavaScript. React, Next.js and Svelte adapters, engine selection and hybrid runtime are not implemented yet.
+The current prototype parses a small XML-like XTML subset and emits a standalone HTML document with CSS and JavaScript. Project config loading, file-based routing, redirect output, React, Next.js and Svelte adapters, engine selection and hybrid runtime are not implemented yet.
