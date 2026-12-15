@@ -37,15 +37,17 @@ See [the CLI reference](docs/cli.md), [routing proposal](docs/routing.md) and th
 
 ## Ecosystem foundations
 
-The current prototype includes initial package, plugin and lint tooling:
+The CLI now includes:
 
 - `xtml init [name]` — create `xtml.package.json`.
-- `xtml package check` — validate package metadata.
-- `xtml packages` — list declared dependencies.
-- `xtml plugin check` — validate `xtml.plugin.json`.
-- `xtml lint <file.xtml>` — check image alt text, link destinations and duplicate IDs.
+- `xtml install` / `xtml verify` — install dependencies and verify `xtml.lock.json`.
+- `xtml publish` / `xtml registry serve` — publish packages to a self-hosted registry.
+- `xtml plugin check` / `xtml plugin run` — validate and run restricted WebAssembly plugins.
+- `xtml format` — format XTML source.
+- `xtml build --target react|next|svelte` — generate sandboxed iframe bridges for framework projects.
+- `xtml lint` — check basic accessibility and markup rules.
 
-The repository now includes a package resolver and lockfile, a self-hosted registry implementation, authenticated publishing, a restricted WebAssembly plugin runner, a structural formatter and React/Next.js/Svelte HTML-bridge targets. The official public registry is not deployed yet, plugins have no host APIs, and framework targets are not native component transforms. See [the ecosystem guide](docs/ecosystem.md).
+The registry service is implemented but not deployed as a shared public service. Framework targets are iframe bridges, not native component compilation. Plugins are compute-only WASM modules with no host APIs. See [the ecosystem guide](docs/ecosystem.md).
 
 ## Planned file-based routing
 
