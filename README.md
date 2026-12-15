@@ -23,15 +23,7 @@ Open `dist/hello.html` in a browser.
 
 ## CLI commands
 
-The current command engine provides:
-
-- `xtml help` — list commands and options.
-- `xtml version` — print the CLI version.
-- `xtml check <file.xtml>` — validate the currently supported syntax.
-- `xtml inspect <file.xtml>` — summarize the parsed document.
-- `xtml build <file.xtml> --target html` — compile to HTML.
-
-Only the HTML build target is implemented today. Manifest and lint commands are available; full project builds and framework targets are still planned.
+The current command engine provides `help`, `version`, `check`, `inspect`, `lint`, `format`, `init`, `package`, `packages`, `install`, `verify`, `publish`, `plugin`, `registry` and `build`. The `build` command supports HTML plus the React, Next.js and Svelte iframe-bridge targets.
 
 See [the CLI reference](docs/cli.md), [routing proposal](docs/routing.md) and the [automated release plan](docs/release-system.md).
 
