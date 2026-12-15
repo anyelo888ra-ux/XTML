@@ -71,7 +71,7 @@ test("escapes attribute values in generated HTML", () => {
 });
 
 test("exposes source spans on parsed AST nodes", () => {
-  const tree = parseXTML("<app>\\n  <page>Hi</page>\\n</app>");
+  const tree = parseXTML("<app>\n  <page>Hi</page>\n</app>");
   const app = tree.children[0];
   assert.equal(typeof app, "object");
   if (typeof app !== "string") {
