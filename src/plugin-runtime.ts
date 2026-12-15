@@ -1,5 +1,5 @@
 import { Worker } from "node:worker_threads";
-import { readFile } from "node:fs/promises";
+import { lstat, readFile } from "node:fs/promises";
 import path from "node:path";
 import { validatePluginManifest } from "./ecosystem";
 
@@ -13,6 +13,7 @@ export async function runWasmPlugin(manifestPath: string, timeoutMs = 1000): Pro
   const base = path.dirname(absoluteManifest) + path.sep;
   const entry = path.resolve(path.dirname(absoluteManifest), manifest.entry);
   if (!entry.startsWith(base)) throw new Error("Plugin entry must stay inside its plugin directory.");
+  if ((await lstat(entry)).isSymbolicLink()) throw new Error("Plugin entry cannot be a symbolic link.");
   const bytes = await readFile(entry);
   const workerCode = [
     "const { parentPort, workerData } = require(\"node:worker_threads\");",
