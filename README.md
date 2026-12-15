@@ -16,7 +16,7 @@ npm run build
 node dist/cli.js build examples/hello.xtml -o dist/hello.html
 ```
 
-Open `dist/hello.html` in a browser.
+Open `dist/hello.html` in a browser.\n\nTo compile the official website source (also written in XTML):\n\n```bash\nnpm run build:website\n```\n\nThe generated site is written to `site/index.html`. GitHub Actions builds and deploys it with GitHub Pages.
 
 ## Example
 
