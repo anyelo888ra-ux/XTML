@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { compileXTML, parseXTML } from "../compiler";
+
+test("parses nested XTML elements", () => {
+  const tree = parseXTML('<app><page><h1>Hello</h1></page></app>');
+  assert.equal(tree.children.length, 1);
+});
+
+test("compiles title, theme, route and click handler", () => {
+  const html = compileXTML(`<app>
+    <head><title>Test page</title><theme mode="dark" accent="#00ffaa" /></head>
+    <page route="/"><container center="true"><button on:click="go">Go</button></container></page>
+    <script>function go(){}</script>
+  </app>`);
+  assert.match(html, /<title>Test page<\/title>/);
+  assert.match(html, /data-xtml-route="\/">/);
+  assert.match(html, /data-xtml-click="go"/);
+  assert.match(html, /function go\(\)/);
+  assert.match(html, /--xtml-accent:#00ffaa/);
+});
+
+test("escapes plain text", () => {
+  const html = compileXTML("<app><page><text>1 < 2 & 3</text></page></app>");
+  assert.match(html, /1 &lt; 2 &amp; 3/);
+});
