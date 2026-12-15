@@ -36,7 +36,7 @@ function routeFor(sourcePath, pagesDirectory) {
 function outputFor(route, outputDirectory) {
   if (route === "/") return path.join(outputDirectory, "index.html");
   const segments = route.slice(1).split("/");
-  return path.join(outputDirectory, ...segments) + ".html";
+  return path.join(outputDirectory, ...segments, "index.html");
 }
 
 async function main() {
