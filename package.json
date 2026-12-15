@@ -1,0 +1,21 @@
+{
+  "name": "xtml",
+  "version": "0.1.0",
+  "private": false,
+  "description": "An experimental language that compiles XTML into HTML, CSS and JavaScript.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "xtml": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
