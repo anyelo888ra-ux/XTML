@@ -24,3 +24,29 @@ test("escapes plain text", () => {
   const html = compileXTML("<app><page><text>1 < 2 & 3</text></page></app>");
   assert.match(html, /1 &lt; 2 &amp; 3/);
 });
+
+test("rejects mismatched closing tags with a source location", () => {
+  assert.throws(
+    () => parseXTML("<app>\n  <page></app>"),
+    /XTML syntax error at 2:\d+: Expected <\\/page> but found <\\/app>/
+  );
+});
+
+test("rejects unclosed elements", () => {
+  assert.throws(
+    () => parseXTML("<app><page>"),
+    /missing closing tag <\\/page>/
+  );
+});
+
+test("rejects unexpected closing tags", () => {
+  assert.throws(
+    () => parseXTML("</app>"),
+    /Unexpected closing tag/
+  );
+});
+
+test("accepts comments and literal less-than text", () => {
+  const html = compileXTML("<app><!-- note --><page><text>1 < 2 & 3</text></page></app>");
+  assert.match(html, /1 &lt; 2 &amp; 3/);
+});
