@@ -1,10 +1,13 @@
 <app name="XTMLWebsite" version="0.2">
   <head>
     <title>XTML — One language. A clearer web.</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/xtml-icon.svg" />
     <theme mode="dark" color="#07111f" accent="#38d9a9" />
     <style>
       :root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;scroll-behavior:smooth}
       body{background:radial-gradient(ellipse at 80% 0%,#123c55 0,transparent 38%),radial-gradient(ellipse at 0% 45%,#102c37 0,transparent 30%),#07111f;color:#edf7ff}
+      .brand-icon{width:34px;height:34px;vertical-align:middle;margin-right:.55rem;border-radius:9px}
+      .promo-shot{display:block;width:min(100%,680px);height:auto;border:1px solid #28536a;border-radius:1.1rem;box-shadow:0 24px 80px #0008;margin:1.5rem auto}
       .hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5rem 1.5rem}
       .eyebrow{color:#38d9a9;letter-spacing:.2em;text-transform:uppercase;font-size:.76rem;font-weight:800}
       h1{font-size:clamp(3.5rem,11vw,7.5rem);line-height:.92;letter-spacing:-.075em;margin:1.1rem 0}
@@ -35,10 +38,11 @@
   </head>
   <page route="/">
     <container>
-      <nav class="site-nav"><a href="/">XTML</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
+      <nav class="site-nav"><a href="/"><img class="brand-icon" src="/assets/xtml-icon.svg" alt="XTML logo" />XTML</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
       <div class="hero">
         <p class="eyebrow">The next step in web development</p>
         <h1><span class="gradient">XTML</span></h1>
+        <img class="promo-shot" src="https://ai-thumbnails.s3.amazonaws.com/editor/263d79c0-3c49-4ba8-9419-b4529ba965cb/d09a17e2-14a8-44bb-8339-63da7c1e5f2a.jpeg" alt="Sites with XTML editor and generated website preview" />
         <p class="lead">One readable language for describing web projects. Organize pages with folders, keep clean URLs without <code>.xtml</code>, and configure your project from one place.</p>
         <div class="actions">
           <button on:click="openGitHub">Explore XTML on GitHub</button>
@@ -48,6 +52,11 @@
       </div>
     </container>
     <container>
+      <div class="section">
+        <h2>Sites with XTML</h2>
+        <p class="section-intro">Create website ideas with XTML, compile source to standalone HTML, and prepare a browser preview. The ChatGPT plugin is available as a private skills-based release while its hosted MCP app and embedded preview are still being developed.</p>
+        <p><a href="https://chatgpt.com/plugins/plugins_6b218c38d6108191b5672485bd344fb2">Open Sites with XTML in ChatGPT</a></p>
+      </div>
       <div class="section">
         <h2>Write pages. Not URL extensions.</h2>
         <p class="section-intro">Your source files stay organized as <code>.xtml</code> files. The public URL is generated from the page's name and folder structure, so visitors see clean paths instead of implementation details.</p>
