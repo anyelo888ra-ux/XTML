@@ -35,6 +35,7 @@
   </head>
   <page route="/">
     <container>
+      <nav class="site-nav"><a href="/">XTML</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a></nav>
       <div class="hero">
         <p class="eyebrow">The next step in web development</p>
         <h1><span class="gradient">XTML</span></h1>
