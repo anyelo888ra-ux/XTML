@@ -1,0 +1,41 @@
+# XTML syntax — v0.1
+
+XTML is an XML-like authoring format. A document begins with an `app` root element.
+
+## Document structure
+
+- `<app name="..." version="...">`: application root.
+- `<head>`: metadata container.
+- `<title>`: document title.
+- `<theme mode="dark|light" color="..." accent="..."/>`: generated page theme.
+- `<page route="/">`: page content. The route is emitted as `data-xtml-route`; v0.1 does not implement a router.
+- `<container center="true">`: responsive content wrapper.
+- `<text>`: paragraph element.
+- `<button on:click="functionName">`: button with a named JavaScript click handler.
+- `<script>`: ordinary JavaScript included in the generated document.
+- `<style>`: ordinary CSS included in the generated document.
+
+Standard HTML elements such as `h1`, `img`, `a`, `input`, and `ul` can be used.
+
+## Events
+
+In v0.1, buttons support the `on:click` attribute. The named function must be defined in a script block:
+
+```xtml
+<button on:click="greet">Say hello</button>
+<script>
+  function greet() {
+    alert("Hello!");
+  }
+</script>
+```
+
+## Compilation
+
+`xtml build input.xtml -o output.html`
+
+The compiler produces a standalone HTML document. It does not bundle external assets or dependencies.
+
+## Limitations and safety
+
+The v0.1 parser supports quoted attributes and XML-style closing tags. It is intentionally small and not a full HTML parser. Embedded JavaScript executes with normal browser permissions. Do not compile or publish untrusted XTML source as a privileged application.
