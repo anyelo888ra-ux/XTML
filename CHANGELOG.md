@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### XTML 0.5 Ecosystem — foundations in development
+
+- Added `xtml.package.json` validation and `xtml init` project-manifest scaffolding.
+- Added `xtml packages` to list declared dependencies without pretending to install them.
+- Added `xtml.plugin.json` validation through `xtml plugin check`; plugin code is not loaded or executed.
+- Added `xtml lint` with image alt-text, link-href and duplicate-ID diagnostics.
+- Added automated tests, manifest examples and ecosystem documentation for package, plugin and lint foundations.
+- Kept the official package version at 0.1.0; the 0.5 milestone is not declared complete.
+
+
 ### XTML 0.2 Core — in development
 
 - Redesigned the official XTML website to introduce file-based pages, clean URLs and project configuration.
