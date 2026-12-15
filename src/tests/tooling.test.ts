@@ -40,5 +40,5 @@ test("generates a Next.js page bridge", () => {
 test("generates a Svelte component bridge", () => {
   const output = compileAdapter("<app><page><h1>Hello</h1></page></app>", "svelte");
   assert.match(output, /<script>/);
-  assert.match(output, /\{@html html\}/);
+  assert.match(output, /srcdoc=\{html\}/);
 });
