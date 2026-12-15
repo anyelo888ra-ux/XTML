@@ -90,7 +90,13 @@ export async function installPackages(options: { cwd?: string; registry: string 
     if (typeof release.files["xtml.package.json"] !== "string") throw new Error("Registry package is missing xtml.package.json: " + name);
     selected.set(name, version);
     const integrity = digest(release.files);
-    const packageDir = path.join(cwd, "node_modules", name);
+    const modulesDir = path.join(cwd, "node_modules");
+    try {
+      if ((await lstat(modulesDir)).isSymbolicLink()) throw new Error("Refusing to install through a node_modules symlink.");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+    const packageDir = path.join(modulesDir, name);
     await rm(packageDir, { recursive: true, force: true });
     for (const [file, content] of Object.entries(release.files)) {
       const safe = safeRelativeFile(file);
@@ -107,21 +113,6 @@ export async function installPackages(options: { cwd?: string; registry: string 
   }
   await writeFile(lockPath, JSON.stringify(lock, null, 2) + "\n", "utf8");
   return lock;
-}
-
-async function collectInstalledFiles(root: string, current = root): Promise<Record<string, string>> {
-  const files: Record<string, string> = {};
-  for (const entry of await readdir(current, { withFileTypes: true })) {
-    const full = path.join(current, entry.name);
-    if (entry.isSymbolicLink()) continue;
-    if (entry.isDirectory()) Object.assign(files, await collectInstalledFiles(root, full));
-    else if (entry.isFile()) {
-      const relative = path.relative(root, full).split(path.sep).join("/");
-      const bytes = await readFile(full);
-      files[relative] = relative.endsWith(".wasm") ? "base64:" + bytes.toString("base64") : bytes.toString("utf8");
-    }
-  }
-  return files;
 }
 
 async function collectInstalledFiles(root: string, current = root): Promise<Record<string, string>> {
