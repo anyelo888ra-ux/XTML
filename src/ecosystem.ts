@@ -26,7 +26,7 @@ function validName(value: unknown): value is string {
 }
 
 function validVersion(value: unknown): value is string {
-  return typeof value === "string" && /^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$/.test(value);
+  return typeof value === "string" && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$/.test(value);
 }
 
 function validateDependencyMap(value: unknown, field: string, errors: string[]): void {
