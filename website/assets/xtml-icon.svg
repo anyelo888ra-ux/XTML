@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="XTML logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#102f40"/></linearGradient>
+    <linearGradient id="x" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70f4d5"/><stop offset="1" stop-color="#00a9c8"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M128 146h74l182 220h-74z" fill="url(#x)"/>
+  <path d="M384 146h-74L128 366h74z" fill="url(#x)"/>
+  <path d="M94 104h48M94 104v48M418 104h-48M418 104v48M94 408h48M94 408v-48M418 408h-48M418 408v-48" fill="none" stroke="#b4ffef" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+</svg>
