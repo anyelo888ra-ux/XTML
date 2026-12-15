@@ -45,7 +45,7 @@ The current prototype includes initial package, plugin and lint tooling:
 - `xtml plugin check` — validate `xtml.plugin.json`.
 - `xtml lint <file.xtml>` — check image alt text, link destinations and duplicate IDs.
 
-These are foundations, not a complete package ecosystem: package downloads, dependency resolution, registry publishing and plugin execution are not implemented. See [the ecosystem guide](docs/ecosystem.md).
+The repository now includes a package resolver and lockfile, a self-hosted registry implementation, authenticated publishing, a restricted WebAssembly plugin runner, a structural formatter and React/Next.js/Svelte HTML-bridge targets. The official public registry is not deployed yet, plugins have no host APIs, and framework targets are not native component transforms. See [the ecosystem guide](docs/ecosystem.md).
 
 ## Planned file-based routing
 
