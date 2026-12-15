@@ -30,7 +30,7 @@ export async function runWasmPlugin(manifestPath: string, timeoutMs = 1000): Pro
   ].join("\n");
   const limit = Math.max(100, Math.min(10000, timeoutMs));
   return new Promise((resolve, reject) => {
-    const worker = new Worker(workerCode, { eval: true, workerData: bytes });
+    const worker = new Worker(workerCode, { eval: true, workerData: bytes, resourceLimits: { maxOldGenerationSizeMb: 32, maxYoungGenerationSizeMb: 8, stackSizeMb: 2 } });
     let settled = false;
     const finish = (error?: Error, result?: PluginRunResult) => {
       if (settled) return;
