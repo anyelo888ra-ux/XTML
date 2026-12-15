@@ -27,13 +27,13 @@ function parseAttributes(source: string): Record<string, string> {
 export function parseXTML(source: string): Node {
   const root: Node = { tag: "#root", attrs: {}, children: [] };
   const stack: Node[] = [root];
-  const tokenPattern = /<!--[\\s\\S]*?-->|<\\/?[A-Za-z][^>]*>|[^<]+|</g;
+  const tokenPattern = /<!--[\s\S]*?-->|<\/?[A-Za-z][^>]*>|[^<]+|</g;
   for (const match of source.matchAll(tokenPattern)) {
     const token = match[0];
     const offset = match.index ?? 0;
     const before = source.slice(0, offset);
-    const line = before.split("\\n").length;
-    const column = offset - before.lastIndexOf("\\n");
+    const line = before.split("\n").length;
+    const column = offset - before.lastIndexOf("\n");
     const fail = (message: string): never => { throw new Error(`XTML syntax error at ${line}:${column}: ${message}`); };
     if (token.startsWith("<!--")) continue;
     if (token.startsWith("</")) {
@@ -48,7 +48,7 @@ export function parseXTML(source: string): Node {
       const inside = token.slice(1, -1).trim();
       const selfClosing = inside.endsWith("/");
       const cleaned = selfClosing ? inside.slice(0, -1).trim() : inside;
-      const nameMatch = cleaned.match(/^([A-Za-z][\\w:-]*)/);
+      const nameMatch = cleaned.match(/^([A-Za-z][\w:-]*)/);
       if (!nameMatch) fail("Invalid opening tag.");
       const tag = nameMatch[1].toLowerCase();
       const attrs = parseAttributes(cleaned.slice(nameMatch[0].length));
