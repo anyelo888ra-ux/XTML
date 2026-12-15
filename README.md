@@ -31,7 +31,7 @@ The current command engine provides:
 - `xtml inspect <file.xtml>` — summarize the parsed document.
 - `xtml build <file.xtml> --target html` — compile to HTML.
 
-Only the HTML target is implemented today. Project-aware commands and framework targets are planned.
+Only the HTML build target is implemented today. Manifest and lint commands are available; full project builds and framework targets are still planned.
 
 See [the CLI reference](docs/cli.md), [routing proposal](docs/routing.md) and the [automated release plan](docs/release-system.md).
 
