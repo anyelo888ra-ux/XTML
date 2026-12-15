@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Defined XTML's planned multi-engine direction: HTML, React, Next.js and Svelte.
+- Documented automatic, single-engine and hybrid modes, including the distinction between component integrations and application frameworks.
+- Clarified that framework integrations are not implemented in the current compiler yet.
+
 - Added a build script that compiles `website/index.xtml` into `site/index.html`.
 - Added an npm command for building the official website.
 - Updated GitHub Actions to run compiler tests and build the XTML website.
