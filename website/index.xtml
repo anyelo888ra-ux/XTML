@@ -26,7 +26,7 @@
       <div class="hero">
         <p class="eyebrow">A new way to describe the web</p>
         <h1><span class="gradient">XTML</span></h1>
-        <p class="lead">Write your web pages with a clean, readable language. Compile XTML into standard HTML, CSS and JavaScript that browsers already understand.</p>
+        <p class="lead">Write once in XTML. Choose HTML, React, Next.js or Svelte—or let XTML plan a compatible combination.</p>
         <div class="actions">
           <button on:click="openGitHub">Explore on GitHub</button>
           <button class="secondary" on:click="showExample">See a tiny example</button>
@@ -36,15 +36,15 @@
     <container>
       <div class="section">
         <h2>Web development, with a simpler syntax.</h2>
-        <p class="lead">XTML is an open-source experiment focused on clarity, approachable tooling and browser standards.</p>
+        <p class="lead">XTML is building a unified workflow for HTML, React, Next.js and Svelte, with automatic, single-engine and hybrid project modes. Framework integrations are planned; the current compiler still outputs standalone HTML, CSS and JavaScript.</p>
         <div class="grid">
           <div class="feature"><h3>Readable</h3><p>An HTML-inspired structure that keeps page content easy to understand.</p></div>
           <div class="feature"><h3>Compilable</h3><p>Turn .xtml source files into HTML documents with CSS and JavaScript.</p></div>
-          <div class="feature"><h3>Open source</h3><p>Explore the compiler, report issues and help shape the language.</p></div>
+          <div class="feature"><h3>Multi-engine vision</h3><p>Use one engine alone or combine compatible technologies without splitting your project into separate repositories.</p></div>
         </div>
       </div>
       <div class="section">
-        <h2>Looks familiar. Compiles to the web.</h2>
+        <h2>Four technologies. One XTML project.</h2>
         <pre>&lt;app name="Hello"&gt;
   &lt;head&gt;
     &lt;title&gt;My XTML page&lt;/title&gt;
