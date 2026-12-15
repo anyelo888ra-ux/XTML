@@ -99,13 +99,13 @@
       </div>
       <div class="section">
         <h2>Building the XTML ecosystem</h2>
-        <p class="section-intro">The first ecosystem foundations are landing in the CLI: project manifests, plugin metadata validation and source linting.</p>
+        <p class="section-intro">The CLI now includes package installation, a self-hostable registry, a restricted WebAssembly plugin runner, a formatter and framework bridge targets.</p>
         <div class="grid">
-          <div class="feature"><span class="number">01 / PACKAGES</span><h3>Project manifests</h3><p>Create and validate <code>xtml.package.json</code>, then inspect declared dependencies.</p></div>
-          <div class="feature"><span class="number">02 / PLUGINS</span><h3>Plugin metadata</h3><p>Describe plugin entry points and XTML compatibility with <code>xtml.plugin.json</code>.</p></div>
-          <div class="feature"><span class="number">03 / QUALITY</span><h3>Built-in linter</h3><p>Check image alt text, link destinations and duplicate element IDs.</p></div>
+          <div class="feature"><span class="number">01 / PACKAGES</span><h3>Project manifests</h3><p>Resolve and install dependencies, verify <code>xtml.lock.json</code>, and publish to your own registry.</p></div>
+          <div class="feature"><span class="number">02 / PLUGINS</span><h3>Plugin metadata</h3><p>Run compute-only WebAssembly plugins with bounded memory and no general host APIs.</p></div>
+          <div class="feature"><span class="number">03 / QUALITY</span><h3>Built-in linter</h3><p>Format XTML source and generate React, Next.js and Svelte iframe bridges.</p></div>
         </div>
-        <p class="notice">These are early foundations. Package installation, dependency resolution, a remote registry and plugin execution are not implemented yet. XTML remains version 0.1.0 while the 0.2 Core prerequisite is completed.</p>
+        <p class="notice">The registry is self-hostable but no shared public instance is deployed. Framework targets are iframe bridges, not native component compilation. XTML remains version 0.1.0 while Core and Ecosystem are validated.</p>
       </div>
       <div class="section">
         <h2>Start with a small page</h2>
