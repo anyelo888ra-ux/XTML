@@ -1,10 +1,16 @@
 # XTML Ecosystem
 
-Status: initial foundations are implemented in the TypeScript prototype. This is not yet a public package registry or a remote plugin marketplace.
+This guide documents the working ecosystem foundations in the TypeScript prototype. The official package version remains 0.1.0; the XTML 0.5 milestone is not declared complete.
 
-## Project packages
+## 1. Package manifests and dependency installation
 
-Every project can use an `xtml.package.json` manifest:
+Create a project manifest:
+
+```bash
+xtml init my-site
+```
+
+The command creates `xtml.package.json`. Declare dependencies using exact, caret, tilde or minimum-version ranges:
 
 ```json
 {
@@ -13,75 +19,116 @@ Every project can use an `xtml.package.json` manifest:
   "description": "An XTML project",
   "dependencies": {
     "xtml-ui": "^0.5.0"
-  },
-  "devDependencies": {}
+  }
 }
 ```
 
-Supported fields:
-
-- `name`: lowercase package identifier using letters, numbers, dots, underscores or hyphens.
-- `version`: semantic version.
-- `description`: optional string.
-- `dependencies` and `devDependencies`: optional maps of package identifiers to non-empty version/range strings.
-
-Commands:
+Configure a registry and install:
 
 ```bash
-xtml init my-site
-xtml package check
-xtml packages
+# Linux/macOS
+export XTML_REGISTRY_URL="https://your-registry.example"
+xtml install
+xtml verify
 ```
 
-The current package command validates and lists declarations. It does not download, install, resolve, publish or execute packages. A lockfile and registry protocol are future work.
+`xtml install` resolves transitive dependencies, selects the newest matching version, installs package files under `node_modules/`, and writes `xtml.lock.json` with versions and SHA-256 integrity hashes. `xtml verify` checks installed manifests, dependency presence and file integrity.
 
-## Plugins
+The current resolver supports exact versions, `*`, `latest`, `^`, `~` and `>=` ranges. It intentionally fails on conflicting requirements for the same package rather than silently choosing an incompatible version. It does not yet support scoped package names, optional/peer dependencies, platform-specific packages or multiple versions of one dependency.
 
-Plugins describe their metadata in `xtml.plugin.json`:
+## 2. Self-hosted package registry
+
+XTML includes a small registry API that can be hosted by the project owner:
+
+```bash
+# Set a long, private publish token before starting the service.
+export XTML_REGISTRY_TOKEN="replace-with-a-private-random-token"
+export XTML_REGISTRY_STORAGE="./data/registry.json"
+node dist/cli.js registry serve --port 8787
+```
+
+The service exposes:
+
+- `GET /health` — health and protocol version.
+- `GET /packages/:name` — public package metadata and version file contents.
+- `PUT /packages/:name` — publish a new version (Bearer token required).
+
+Publish from a package directory:
+
+```bash
+export XTML_REGISTRY_URL="https://your-registry.example"
+export XTML_REGISTRY_TOKEN="your-private-publish-token"
+xtml publish
+```
+
+The registry rejects duplicate versions, unsafe file paths, more than 500 files, and payloads larger than 5 MiB. The registry stores data in a JSON file, so production hosting needs persistent storage, HTTPS, backups, rate limiting and a proper secret manager. Do not expose the publish token in client-side code or commit it to Git.
+
+**Availability:** the registry server implementation is in this repository, but no shared public registry instance is hosted by the XTML project yet. You must deploy your own instance and set `XTML_REGISTRY_URL`.
+
+## 3. Plugin runtime
+
+A plugin manifest is named `xtml.plugin.json`:
 
 ```json
 {
-  "name": "my-plugin",
+  "name": "example-wasm-plugin",
   "version": "0.1.0",
-  "description": "An example XTML plugin",
-  "entry": "dist/index.js",
-  "xtml": "^0.5.0"
+  "description": "A minimal WebAssembly plugin",
+  "entry": "plugin.wasm",
+  "xtml": "^0.1.0"
 }
 ```
 
-Validate a plugin manifest with:
+Validate and run:
 
 ```bash
 xtml plugin check
+xtml plugin run
 ```
 
-The current command validates metadata only. It does not load plugin code. Plugin permissions, sandboxing, lifecycle hooks, compatibility negotiation and distribution are not implemented.
+The runtime accepts WebAssembly plugins only. A plugin must export a `run` function and import exactly one item: `env.memory`. XTML supplies bounded memory (up to 16 MiB), no filesystem, network, process or host-function imports, a worker thread, and a short execution timeout. JavaScript plugin files are rejected and are never evaluated.
 
-## Linter
+This is a deliberately small compute-only plugin ABI, not a general extension API. Plugins cannot currently add compiler passes, register CLI commands or access project files. Treat third-party binaries as untrusted and review them before running; the worker boundary is a defense-in-depth measure, not a formal security certification.
 
-Run:
+## 4. Formatter
+
+Format to standard output:
 
 ```bash
-xtml lint pages/index.xtml
+xtml format pages/index.xtml
 ```
 
-Initial rules:
+Write a separate file or explicitly update the source:
 
-| Code | Severity | Rule |
-|---|---|---|
-| `XTML-W001` | warning | Images should include descriptive `alt` text. |
-| `XTML-W002` | warning | Links should include an `href`. |
-| `XTML-E005` | error | Element IDs must be unique within a document. |
+```bash
+xtml format pages/index.xtml -o pages/index.formatted.xtml
+xtml format pages/index.xtml --write
+```
 
-The linter reports source locations and does not modify source files. Parser errors are still reported by the parser.
+The formatter normalizes indentation and places tags on separate lines. It is an initial structural formatter; it does not yet provide configurable quote styles, wrapping, editor integrations or a guarantee of formatting every unusual mixed-content construct without changes.
 
-## Next ecosystem stages
+## 5. React, Next.js and Svelte adapters
 
-- Dependency resolution and a reproducible lockfile.
-- Local package linking and package installation.
-- A versioned package registry and publishing workflow.
-- Plugin API, declared permissions and a safe execution model.
-- Formatter, analyzer, templates and framework adapters.
-- Automated compatibility tests for HTML, React, Next.js and Svelte.
+Generate a framework bridge:
 
-These are not advertised as available until implemented and tested.
+```bash
+xtml build pages/home.xtml --target react -o src/XTMLView.tsx
+xtml build pages/home.xtml --target next -o app/page.tsx
+xtml build pages/home.xtml --target svelte -o src/XTMLView.svelte
+```
+
+The React and Next.js targets generate TSX components that embed compiled HTML. The Svelte target generates a component using Svelte's `{@html}` block. React/Next.js output requires React in the host project.
+
+These are HTML bridge adapters, not native framework component compilation. They do not yet translate XTML components into idiomatic React/Svelte components, provide hydration boundaries, map server/client components, or configure a complete Next.js application. Only include trusted XTML source in HTML bridge output because embedded scripts and HTML are part of the generated document.
+
+## 6. Current limitations and next work
+
+- One active version per package name in a project; conflicts fail explicitly.
+- The registry is self-hostable but has no official public deployment.
+- Package archives are JSON file maps with size limits, not compressed binary archives.
+- Plugins are compute-only WebAssembly modules with no host capability API.
+- Framework targets are HTML bridges rather than native component adapters.
+- Formatter behavior needs broader syntax fixtures and editor support.
+- The next steps are registry deployment, stronger package signatures/provenance, richer plugin capabilities with explicit permissions, native framework transforms and full compatibility tests.
+
+Do not describe any of these limitations as completed features.
