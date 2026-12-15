@@ -39,3 +39,10 @@ The compiler produces a standalone HTML document. It does not bundle external as
 ## Limitations and safety
 
 The v0.1 parser supports quoted attributes and XML-style closing tags. It is intentionally small and not a full HTML parser. Embedded JavaScript executes with normal browser permissions. Do not compile or publish untrusted XTML source as a privileged application.
+
+
+## Multi-engine direction (planned)
+
+XTML is intended to support four integrations: `html`, `react`, `next` and `svelte`. The planned project modes are `auto`, `single` and `hybrid`.
+
+These are design goals, not accepted syntax in v0.1. The current parser does not yet interpret engine declarations or compile framework components. Do not add pretend framework tags expecting them to work. Follow [engine-system.md](engine-system.md) for the proposed architecture and implementation stages.
