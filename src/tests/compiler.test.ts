@@ -53,3 +53,16 @@ test("accepts comments and literal less-than text", () => {
   const html = compileXTML("<app><!-- note --><page><text>1 < 2 & 3</text></page></app>");
   assert.match(html, /1 &lt; 2 &amp; 3/);
 });
+
+test("supports self-closing and void elements", () => {
+  const html = compileXTML('<app><page><img src="photo.png" alt="Photo" /><br /><input disabled /></page></app>');
+  assert.match(html, /<img src="photo\.png" alt="Photo">/);
+  assert.match(html, /<br>/);
+  assert.match(html, /<input disabled>/);
+});
+
+test("escapes attribute values in generated HTML", () => {
+  const html = compileXTML('<app><page><a title="A &amp; B" href="/search?q=&quot;xtml&quot;">Link</a></page></app>');
+  assert.match(html, /title="A &amp;amp; B"/);
+  assert.match(html, /href="\/search\?q=&amp;quot;xtml&amp;quot;"/);
+});
