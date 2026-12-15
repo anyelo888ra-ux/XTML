@@ -1,0 +1,7 @@
+{
+  "name": "example-site",
+  "version": "0.1.0",
+  "description": "Example XTML project manifest",
+  "dependencies": {},
+  "devDependencies": {}
+}
