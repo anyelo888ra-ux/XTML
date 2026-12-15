@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added the planned cross-platform release pipeline design for Windows installers, macOS disk images, Linux AppImages and optional Debian packages.
+- Specified tag-based GitHub Releases, canonical versioning, changelog-derived release descriptions, checksums and required platform build validation.
+- Documented that automated desktop packaging will be enabled after the native Rust compiler and XTML Studio exist.
+
 - Added a centralized CLI command dispatcher with \`help\`, \`version\`, \`check\`, \`inspect\` and \`build\` commands.
 - Added explicit \`--target html\` selection and clear errors for framework targets that are not implemented yet.
 - Documented the command engine and the planned native Rust compiler/CLI and cross-platform XTML Studio.
