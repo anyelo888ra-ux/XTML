@@ -1,0 +1,9 @@
+<xtml-config version="1">
+  <project name="my-xtml-site" />
+  <pages directory="pages" index="index.xtml" />
+  <routing trailing-slash="never" case-sensitive="false">
+    <redirect from="/old-page" to="/about" status="301" />
+    <redirect from="/temporary" to="/contact" status="302" />
+  </routing>
+  <build output="dist" target="html" />
+</xtml-config>
