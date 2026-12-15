@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { validatePackageManifest, type PackageManifest } from "./ecosystem";
 
@@ -130,7 +130,11 @@ async function collectInstalledFiles(root: string, current = root): Promise<Reco
     const full = path.join(current, entry.name);
     if (entry.isSymbolicLink()) continue;
     if (entry.isDirectory()) Object.assign(files, await collectInstalledFiles(root, full));
-    else if (entry.isFile()) files[path.relative(root, full).split(path.sep).join("/")] = await readFile(full, "utf8");
+    else if (entry.isFile()) {
+      const relative = path.relative(root, full).split(path.sep).join("/");
+      const bytes = await readFile(full);
+      files[relative] = relative.endsWith(".wasm") ? "base64:" + bytes.toString("base64") : bytes.toString("utf8");
+    }
   }
   return files;
 }
