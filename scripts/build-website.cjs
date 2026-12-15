@@ -80,7 +80,7 @@ async function main() {
 
   await writeFile(
     path.join(outputDirectory, "xtml-routes.json"),
-    JSON.stringify({ generatedBy: "XTML website builder", routes: routeManifest }, null, 2) + "\\n",
+    JSON.stringify({ generatedBy: "XTML website builder", routes: routeManifest }, null, 2) + "\n",
     "utf8"
   );
 
