@@ -64,5 +64,5 @@ test("supports self-closing and void elements", () => {
 test("escapes attribute values in generated HTML", () => {
   const html = compileXTML('<app><page><a title="A &amp; B" href="/search?q=&quot;xtml&quot;">Link</a></page></app>');
   assert.match(html, /title="A &amp; B"/);
-  assert.match(html, /href="\/search\?q=&amp;quot;xtml&amp;quot;"/);
+  assert.match(html, /href="\/search\?q=&quot;xtml&quot;"/);
 });
