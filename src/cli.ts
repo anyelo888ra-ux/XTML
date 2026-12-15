@@ -176,9 +176,18 @@ const commands: Record<string, Command> = {
   },
 
   async plugin(args) {
-    if (args[0] !== "check") throw new Error("Usage: xtml plugin check [xtml.plugin.json]");
-    const path = args[1] ?? "xtml.plugin.json";
-    reportManifest(path, validatePluginManifest(await readJSON(path)));
+    if (args[0] === "check") {
+      const path = args[1] ?? "xtml.plugin.json";
+      reportManifest(path, validatePluginManifest(await readJSON(path)));
+      return;
+    }
+    if (args[0] === "run") {
+      const path = args[1] ?? "xtml.plugin.json";
+      const result = await runWasmPlugin(path);
+      console.log("Plugin completed with exit code " + result.exitCode);
+      return;
+    }
+    throw new Error("Usage: xtml plugin <check|run> [manifest]");
   },
 
   async install() {
@@ -226,10 +235,12 @@ const commands: Record<string, Command> = {
     const input = sourceArgument(args);
     if (!input) throw new Error("Usage: xtml build <file.xtml> [-o output.html]");
     const target = option(args, "--target") ?? "html";
-    if (target !== "html") throw new Error("Target '" + target + "' is not implemented yet. Available target: html.");
-    const output = option(args, "-o", "--output") ?? input.replace(/\.xtml$/i, ".html");
+    if (!["html", "react", "next", "svelte"].includes(target)) throw new Error("Unknown target '" + target + "'. Available targets: html, react, next, svelte.");
+    const extension = target === "svelte" ? ".svelte" : target === "html" ? ".html" : ".tsx";
+    const output = option(args, "-o", "--output") ?? input.replace(/\.xtml$/i, extension);
     if (output === input) throw new Error("Choose a different output file; XTML never overwrites its source.");
-    const html = compileXTML(await readFile(resolve(input), "utf8"));
+    const source = await readFile(resolve(input), "utf8");
+    const html = target === "html" ? compileXTML(source) : compileAdapter(source, target as FrameworkTarget);
     const destination = resolve(output);
     await mkdir(dirname(destination), { recursive: true });
     await writeFile(destination, html, "utf8");
