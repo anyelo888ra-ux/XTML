@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed strict TypeScript nullability errors when parsing opening-tag names.
+- Added regression coverage for self-closing tags, HTML void elements and escaped attribute values.
+- Documented the parser's current supported element behavior and strict TypeScript guard.
+
 - Fixed parser behavior so mismatched, unexpected and unclosed tags produce clear syntax errors.
 - Added parser regression tests for malformed nesting, comments and literal less-than text.
 - Fixed CLI positional file detection when options appear before the input path.
