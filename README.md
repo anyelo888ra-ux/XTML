@@ -12,11 +12,24 @@ Requirements: Node.js 20 or newer.
 
 ```bash
 npm install
+npm test
 npm run build
 node dist/cli.js build examples/hello.xtml -o dist/hello.html
 ```
 
-Open `dist/hello.html` in a browser.\n\nTo compile the official website source (also written in XTML):\n\n```bash\nnpm run build:website\n```\n\nThe generated site is written to `site/index.html`. GitHub Actions builds and deploys it with GitHub Pages.
+Open `dist/hello.html` in a browser.
+
+## Build the official website
+
+The website's source of truth is `website/index.xtml`. It is compiled by XTML into `site/index.html`:
+
+```bash
+npm run build:website
+```
+
+GitHub Actions builds the site and publishes the `site/` directory with GitHub Pages when Pages is enabled for the repository. To configure it, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
+
+After editing `website/index.xtml`, the workflow rebuilds the published HTML automatically.
 
 ## Example
 
@@ -43,25 +56,19 @@ Open `dist/hello.html` in a browser.\n\nTo compile the official website source (
 </app>
 ```
 
-## Project goals
+## Project layout
 
-- Readable, HTML-inspired syntax.
-- Compile to standards-based HTML, CSS, and JavaScript.
-- A small command-line compiler.
-- Useful defaults for layouts, themes, and interactive elements.
-- Build the official XTML website using XTML itself.
-
-## Repository layout
-
-- `src/` — compiler and command-line interface.
+- `src/compiler.ts` — XTML parser and HTML compiler.
+- `src/cli.ts` — command-line interface.
+- `src/tests/` — compiler tests.
 - `examples/` — sample XTML applications.
-- `website/` — official website source, written in XTML.
-- `docs/` — language reference and design notes.
-- `tests/` — compiler tests.
+- `website/index.xtml` — official website source, written in XTML.
+- `scripts/build-website.cjs` — generates the Pages-ready website.
+- `docs/` — language reference.
 
 ## Current limitations
 
-XTML is not a replacement for HTML, JavaScript, or a mature framework yet. Version 0.1 focuses on a small, documented subset. It does not provide server-side rendering, a component system, or a security sandbox. Embedded scripts are ordinary JavaScript; only compile source you trust.
+XTML is not a replacement for HTML, JavaScript, or a mature framework yet. Version 0.1 focuses on a small, documented subset. It does not provide server-side rendering, a component system, a router, or a security sandbox. Embedded scripts are ordinary JavaScript; only compile source you trust.
 
 ## License
 
