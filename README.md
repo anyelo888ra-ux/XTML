@@ -33,7 +33,7 @@ The current command engine provides:
 
 Only the HTML target is implemented today. Other framework targets report that they are unavailable rather than pretending to compile.
 
-See [the CLI reference](docs/cli.md).
+See [the CLI reference](docs/cli.md) and the [automated release plan](docs/release-system.md) for the future Windows, macOS and Linux installers.
 
 ## Build the official website
 
