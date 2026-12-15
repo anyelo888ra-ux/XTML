@@ -56,6 +56,20 @@ After editing `website/index.xtml`, the workflow rebuilds the published HTML aut
 </app>
 ```
 
+## One language, four web technologies
+
+XTML is designed to become a unified authoring layer for **HTML, React, Next.js and Svelte**. You should be able to use one technology by itself, combine compatible parts, or let XTML recommend a build plan.
+
+Planned project modes:
+
+- `auto`: analyze the project and recommend compatible integrations.
+- `single`: use one selected engine.
+- `hybrid`: combine multiple engines through explicit adapters and component boundaries.
+
+HTML remains the universal output and fallback. React and Svelte are component/UI integrations. Next.js is a full application framework with routing and server-rendering requirements, so it must be integrated at the application/build level.
+
+**Honest status:** the current v0.1 compiler still generates standalone HTML, CSS and JavaScript. It does not yet execute or bundle React, Next.js or Svelte projects. The multi-engine system is the development direction, not a feature already shipped. See [the engine-system design](docs/engine-system.md).
+
 ## Project layout
 
 - `src/compiler.ts` — XTML parser and HTML compiler.
