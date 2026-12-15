@@ -98,7 +98,8 @@ export async function installPackages(options: { cwd?: string; registry: string 
       const destination = path.resolve(packageDir, safe);
       if (!destination.startsWith(packageDir + path.sep)) throw new Error("Package path escapes installation directory.");
       await mkdir(path.dirname(destination), { recursive: true });
-      await writeFile(destination, content, { encoding: "utf8", flag: "w" });
+      const bytes = file.endsWith(".wasm") && content.startsWith("base64:") ? Buffer.from(content.slice(7), "base64") : Buffer.from(content, "utf8");
+      await writeFile(destination, bytes, { flag: "w" });
     }
     const deps = release.manifest.dependencies ?? {};
     lock.packages[name] = { version, resolved: registry + "/packages/" + encodeURIComponent(name), integrity, dependencies: deps };
@@ -114,7 +115,11 @@ async function collectInstalledFiles(root: string, current = root): Promise<Reco
     const full = path.join(current, entry.name);
     if (entry.isSymbolicLink()) continue;
     if (entry.isDirectory()) Object.assign(files, await collectInstalledFiles(root, full));
-    else if (entry.isFile()) files[path.relative(root, full).split(path.sep).join("/")] = await readFile(full, "utf8");
+    else if (entry.isFile()) {
+      const relative = path.relative(root, full).split(path.sep).join("/");
+      const bytes = await readFile(full);
+      files[relative] = relative.endsWith(".wasm") ? "base64:" + bytes.toString("base64") : bytes.toString("utf8");
+    }
   }
   return files;
 }
@@ -169,7 +174,7 @@ async function collectPackageFiles(root: string, current = root): Promise<Record
       if (relative === "xtml.lock.json" || relative.endsWith(".pem") || relative.endsWith(".key") || relative.includes("/.env")) continue;
       const content = await readFile(full);
       if (content.length > 1024 * 1024) throw new Error("Package file exceeds 1 MiB: " + relative);
-      files[relative] = content.toString("utf8");
+      files[relative] = relative.endsWith(".wasm") ? "base64:" + content.toString("base64") : content.toString("utf8");
     }
   }
   return files;
