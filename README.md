@@ -4,7 +4,7 @@
 
 XTML source pages use the `.xtml` extension. The planned project router maps files to clean public URLs, so visitors never need to see the source extension.
 
-> **Status:** early development (v0.1.0). The 0.2 Core milestone is in development; proposed project routing and configuration are not implemented yet.
+> **Status:** early development (v0.1.0). XTML 0.2 Core remains the prerequisite milestone; initial XTML 0.5 Ecosystem foundations are now being developed in parallel. Project routing and configuration are not implemented yet.
 
 ## Quick start
 
@@ -35,7 +35,19 @@ Only the HTML target is implemented today. Project-aware commands and framework 
 
 See [the CLI reference](docs/cli.md), [routing proposal](docs/routing.md) and the [automated release plan](docs/release-system.md).
 
-## Ecosystem foundations\n\nThe current prototype includes initial package, plugin and lint tooling:\n\n- `xtml init [name]` — create `xtml.package.json`.\n- `xtml package check` — validate package metadata.\n- `xtml packages` — list declared dependencies.\n- `xtml plugin check` — validate `xtml.plugin.json`.\n- `xtml lint <file.xtml>` — check image alt text, link destinations and duplicate IDs.\n\nThese are foundations, not a complete package ecosystem: package downloads, dependency resolution, registry publishing and plugin execution are not implemented. See [the ecosystem guide](docs/ecosystem.md).\n\n## Planned file-based routing
+## Ecosystem foundations
+
+The current prototype includes initial package, plugin and lint tooling:
+
+- `xtml init [name]` — create `xtml.package.json`.
+- `xtml package check` — validate package metadata.
+- `xtml packages` — list declared dependencies.
+- `xtml plugin check` — validate `xtml.plugin.json`.
+- `xtml lint <file.xtml>` — check image alt text, link destinations and duplicate IDs.
+
+These are foundations, not a complete package ecosystem: package downloads, dependency resolution, registry publishing and plugin execution are not implemented. See [the ecosystem guide](docs/ecosystem.md).
+
+## Planned file-based routing
 
 XTML's project convention keeps source files in a `pages/` directory. The `.xtml` extension is removed when generating public routes:
 
