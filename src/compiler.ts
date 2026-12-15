@@ -1,7 +1,10 @@
+import { createDiagnostic, positionAt, XTMLDiagnosticError, type SourceSpan } from "./diagnostics";
+
 export interface Node {
   tag: string;
   attrs: Record<string, string>;
   children: Array<Node | string>;
+  loc: SourceSpan;
 }
 
 const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
@@ -25,23 +28,28 @@ function parseAttributes(source: string): Record<string, string> {
  * Closing tags must match the most recently opened element. Errors include a source location.
  */
 export function parseXTML(source: string): Node {
-  const root: Node = { tag: "#root", attrs: {}, children: [] };
+  const root: Node = {
+    tag: "#root",
+    attrs: {},
+    children: [],
+    loc: { start: positionAt(source, 0), end: positionAt(source, source.length) }
+  };
   const stack: Node[] = [root];
   const tokenPattern = /<!--[\s\S]*?-->|<\/?[A-Za-z][^>]*>|[^<]+|</g;
   for (const match of source.matchAll(tokenPattern)) {
     const token = match[0];
     const offset = match.index ?? 0;
-    const before = source.slice(0, offset);
-    const line = before.split("\n").length;
-    const column = offset - before.lastIndexOf("\n");
-    const fail = (message: string): never => { throw new Error(`XTML syntax error at ${line}:${column}: ${message}`); };
+    const fail = (message: string, code = "XTML-E003"): never => {
+      throw new XTMLDiagnosticError(createDiagnostic(source, code, message, offset, offset + token.length));
+    };
     if (token.startsWith("<!--")) continue;
     if (token.startsWith("</")) {
       const name = token.slice(2, -1).trim().toLowerCase();
       const current = stack[stack.length - 1];
-      if (stack.length === 1) fail(`Unexpected closing tag </${name}>.`);
-      if (current.tag !== name) fail(`Expected </${current.tag}> but found </${name}>.`);
-      stack.pop();
+      if (stack.length === 1) fail(`Unexpected closing tag </${name}>.`, "XTML-E001");
+      if (current.tag !== name) fail(`Expected </${current.tag}> but found </${name}>.`, "XTML-E002");
+      const closed = stack.pop();
+      if (closed) closed.loc.end = positionAt(source, offset + token.length);
       continue;
     }
     if (token.startsWith("<") && token.endsWith(">")) {
@@ -49,12 +57,18 @@ export function parseXTML(source: string): Node {
       const selfClosing = inside.endsWith("/");
       const cleaned = selfClosing ? inside.slice(0, -1).trim() : inside;
       const nameMatch = cleaned.match(/^([A-Za-z][\w:-]*)/);
-      if (nameMatch === null) {
-        throw new Error(`XTML syntax error at ${line}:${column}: Invalid opening tag.`);
-      }
+      if (nameMatch === null) fail("Invalid opening tag.", "XTML-E003");
       const tag = nameMatch[1].toLowerCase();
       const attrs = parseAttributes(cleaned.slice(nameMatch[0].length));
-      const node: Node = { tag, attrs, children: [] };
+      const node: Node = {
+        tag,
+        attrs,
+        children: [],
+        loc: {
+          start: positionAt(source, offset),
+          end: positionAt(source, offset + token.length)
+        }
+      };
       stack[stack.length - 1].children.push(node);
       if (!selfClosing && !VOID_TAGS.has(tag)) stack.push(node);
       continue;
@@ -63,7 +77,13 @@ export function parseXTML(source: string): Node {
   }
   if (stack.length !== 1) {
     const unclosed = stack[stack.length - 1];
-    throw new Error(`XTML syntax error: missing closing tag </${unclosed.tag}>.`);
+    throw new XTMLDiagnosticError(createDiagnostic(
+      source,
+      "XTML-E004",
+      `missing closing tag </${unclosed.tag}>`,
+      unclosed.loc.start.offset,
+      source.length
+    ));
   }
   return root;
 }
