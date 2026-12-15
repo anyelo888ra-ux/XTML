@@ -21,25 +21,35 @@ function parseAttributes(source: string): Record<string, string> {
   return attrs;
 }
 
-/** Parse the documented XML-like XTML subset into a small syntax tree. */
+/** Parse the documented XML-like XTML subset into a syntax tree.
+ * Closing tags must match the most recently opened element. Errors include a source location.
+ */
 export function parseXTML(source: string): Node {
   const root: Node = { tag: "#root", attrs: {}, children: [] };
   const stack: Node[] = [root];
-  const tokens = source.replace(/<!--[\s\S]*?-->/g, "").match(/<\/?[A-Za-z][^>]*>|[^<]+|</g) ?? [];
-
-  for (const token of tokens) {
+  const tokenPattern = /<!--[\\s\\S]*?-->|<\\/?[A-Za-z][^>]*>|[^<]+|</g;
+  for (const match of source.matchAll(tokenPattern)) {
+    const token = match[0];
+    const offset = match.index ?? 0;
+    const before = source.slice(0, offset);
+    const line = before.split("\\n").length;
+    const column = offset - before.lastIndexOf("\\n");
+    const fail = (message: string): never => { throw new Error(`XTML syntax error at ${line}:${column}: ${message}`); };
+    if (token.startsWith("<!--")) continue;
     if (token.startsWith("</")) {
       const name = token.slice(2, -1).trim().toLowerCase();
-      const index = stack.map((node) => node.tag).lastIndexOf(name);
-      if (index > 0) stack.length = index;
+      const current = stack[stack.length - 1];
+      if (stack.length === 1) fail(`Unexpected closing tag </${name}>.`);
+      if (current.tag !== name) fail(`Expected </${current.tag}> but found </${name}>.`);
+      stack.pop();
       continue;
     }
     if (token.startsWith("<") && token.endsWith(">")) {
       const inside = token.slice(1, -1).trim();
       const selfClosing = inside.endsWith("/");
       const cleaned = selfClosing ? inside.slice(0, -1).trim() : inside;
-      const nameMatch = cleaned.match(/^([A-Za-z][\w:-]*)/);
-      if (!nameMatch) continue;
+      const nameMatch = cleaned.match(/^([A-Za-z][\\w:-]*)/);
+      if (!nameMatch) fail("Invalid opening tag.");
       const tag = nameMatch[1].toLowerCase();
       const attrs = parseAttributes(cleaned.slice(nameMatch[0].length));
       const node: Node = { tag, attrs, children: [] };
@@ -49,10 +59,12 @@ export function parseXTML(source: string): Node {
     }
     if (token) stack[stack.length - 1].children.push(token);
   }
-  if (stack.length !== 1) throw new Error("XTML syntax error: one or more tags are not closed.");
+  if (stack.length !== 1) {
+    const unclosed = stack[stack.length - 1];
+    throw new Error(`XTML syntax error: missing closing tag </${unclosed.tag}>.`);
+  }
   return root;
 }
-
 function escapeHTML(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
