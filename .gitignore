@@ -93,3 +93,6 @@ site/
 # Optional local files
 .local/
 .localdata/
+
+# Self-hosted XTML registry data and local lockfiles
+/data/
