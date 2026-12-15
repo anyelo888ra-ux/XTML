@@ -38,7 +38,7 @@ The compiler produces a standalone HTML document. It does not bundle external as
 
 ## Limitations and safety
 
-The v0.1 parser supports quoted attributes, comments and XML-style closing tags. Closing tags must match the most recently opened element; unexpected, mismatched and unclosed tags produce a syntax error. Errors include a line and column when the problem is detected. The parser is intentionally small and not a full HTML parser. Embedded JavaScript executes with normal browser permissions. Do not compile or publish untrusted XTML source as a privileged application.
+The v0.1 parser supports quoted attributes, comments, self-closing elements, standard void elements and XML-style closing tags. Closing tags must match the most recently opened element; unexpected, mismatched and unclosed tags produce a syntax error. Opening-tag validation uses an explicit null check so strict TypeScript builds can narrow the parsed tag safely. Errors include a line and column when the problem is detected. The parser is intentionally small and not a full HTML parser. Embedded JavaScript executes with normal browser permissions. Do not compile or publish untrusted XTML source as a privileged application.
 
 
 ## Multi-engine direction (planned)
