@@ -8,39 +8,52 @@ The CLI is the first user-facing client of the XTML command engine. The desktop 
 |---|---|
 | `xtml help` | Show available commands and options |
 | `xtml version` | Print the CLI version |
-| `xtml build <file.xtml>` | Compile to HTML |
-| `xtml check <file.xtml>` | Parse the source and validate its current syntax |
+| `xtml build <file.xtml> --target <target>` | Compile to HTML, React bridge, Next.js bridge or Svelte bridge |
+| `xtml check <file.xtml>` | Parse and validate XTML syntax |
 | `xtml inspect <file.xtml>` | Show a small AST summary |
 | `xtml lint <file.xtml>` | Run markup and accessibility checks |
+| `xtml format <file.xtml>` | Format XTML source |
 | `xtml init [name]` | Create a project package manifest |
 | `xtml package check` | Validate package metadata |
 | `xtml packages` | List declared dependencies |
+| `xtml install` | Resolve dependencies, install files and write a lockfile |
+| `xtml verify` | Verify installed package files against the lockfile |
+| `xtml publish` | Publish a new package version |
 | `xtml plugin check` | Validate plugin metadata |
+| `xtml plugin run` | Run a restricted WebAssembly plugin |
+| `xtml registry serve` | Start a self-hosted registry service |
 
 ## Examples
 
 ```bash
 xtml help
-xtml version
 xtml check examples/hello.xtml
-xtml inspect examples/hello.xtml
-xtml build examples/hello.xtml --target html -o dist/index.html
 xtml lint examples/hello.xtml
+xtml format examples/hello.xtml
+xtml build examples/hello.xtml --target html
+xtml build examples/hello.xtml --target react -o src/XTMLView.tsx
+xtml build examples/hello.xtml --target next -o app/page.tsx
+xtml build examples/hello.xtml --target svelte -o src/XTMLView.svelte
 xtml init my-site
-xtml package check
-xtml packages
-xtml plugin check
 ```
 
-## Ecosystem commands
+## Package registry
 
-The prototype includes initial ecosystem foundations: package manifest creation and validation, declared dependency listing, plugin manifest validation and a non-mutating linter. See [ecosystem.md](ecosystem.md) for manifest formats, lint rules and current limitations.
+Set `XTML_REGISTRY_URL` to a deployed XTML registry. Use `xtml registry serve` to run the included self-hosted service. Publishing also requires `XTML_REGISTRY_TOKEN`. See [ecosystem.md](ecosystem.md) for deployment, package format, security and limitations.
 
-Package installation, dependency resolution, registry publishing and plugin execution are not implemented.
+```bash
+xtml install
+xtml verify
+xtml publish
+```
 
-## Targets
+## Plugins
 
-Only `html` is implemented by the current compiler. React, Svelte, Next.js and hybrid output are planned adapters. Asking for an unavailable target returns an explicit error instead of silently generating the wrong output.
+Only WebAssembly plugins are accepted by `xtml plugin run`. The current ABI exports `run` and imports only the bounded `env.memory`; no filesystem, network or general host APIs are provided. See [ecosystem.md](ecosystem.md).
+
+## Framework targets
+
+The React and Next.js targets currently generate TSX HTML-bridge components; Svelte generates a component using `{@html}`. They are not native component transforms yet. HTML remains the full compiler target.
 
 ## Command engine direction
 
