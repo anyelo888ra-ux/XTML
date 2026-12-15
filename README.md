@@ -1,10 +1,22 @@
+<p align="center"><img src="assets/xtml-icon.svg" width="104" alt="XTML logo"></p>
+
 # XTML
+
+<p align="center"><img src="https://ai-thumbnails.s3.amazonaws.com/editor/263d79c0-3c49-4ba8-9419-b4529ba965cb/d09a17e2-14a8-44bb-8339-63da7c1e5f2a.jpeg" alt="Sites with XTML — AI website builder and live HTML preview" width="760"></p>
 
 **XTML (Extended HyperText Markup Language)** is an experimental web programming language for describing web pages and projects with a readable, HTML-inspired syntax.
 
 XTML source pages use the `.xtml` extension. The planned project router maps files to clean public URLs, so visitors never need to see the source extension.
 
 > **Status:** early development (v0.1.0). XTML 0.2 Core remains the prerequisite milestone; initial XTML 0.5 Ecosystem foundations are now being developed in parallel. Project routing and configuration are not implemented yet.
+
+## Sites with XTML
+
+The ChatGPT plugin **Sites with XTML** helps create XTML website source and prepare standalone HTML previews. Its current private release is skills-based; a hosted MCP server and embedded interactive app preview are still being developed.
+
+![Generated Sites with XTML ChatGPT plugin icon](https://ai-thumbnails.s3.amazonaws.com/editor/263d79c0-3c49-4ba8-9419-b4529ba965cb/195c64ce-a5ee-483c-8e79-26229f96db13.jpeg)
+
+[Open Sites with XTML in ChatGPT](https://chatgpt.com/plugins/plugins_6b218c38d6108191b5672485bd344fb2)
 
 ## Quick start
 
